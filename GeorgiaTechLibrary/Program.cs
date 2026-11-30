@@ -1,12 +1,13 @@
+using GeorgiaTechLibrary.Extensions;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// Register Health Checks
-builder.Services.AddHealthChecks();
+// Register application health checks
+builder.Services.AddApplicationHealthChecks(builder.Configuration);
 
 var app = builder.Build();
 
@@ -22,7 +23,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Health Check endpoint
-app.MapHealthChecks("/health");
+// Map health check endpoints
+app.MapApplicationHealthChecks();
 
 app.Run();
