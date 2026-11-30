@@ -1,3 +1,5 @@
+#error Intentional compilation failure for CI quality gate verification
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
