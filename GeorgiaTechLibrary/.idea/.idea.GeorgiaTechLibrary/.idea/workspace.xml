@@ -23,6 +23,11 @@
   </component>
   <component name="Git.Settings">
     <option name="INCOMING_COMMITS_CHECK_STRATEGY" value="FETCH" />
+    <option name="PREVIOUS_COMMIT_AUTHORS">
+      <list>
+        <option value="TheGrayDane &lt;poul-nielsen@outlook.com&gt;" />
+      </list>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -35,66 +40,66 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/1796a17c664a402cb8ceb139442371165d28/3e/ae7c84ad/AuthorizationAppBuilderExtensions.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/1796a17c664a402cb8ceb139442371165d28/3e/ae7c84ad/AuthorizationAppBuilderExtensions.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0008801973504293" />
-      <entry key="MS500" value="1.3082222652562496" />
-      <entry key="S2" value="2.559132331113214" />
-      <entry key="S5" value="3.458399695976065" />
-      <entry key="S10" value="4.031888857629575" />
-      <entry key="S30" value="4.612107978850901" />
-      <entry key="S60" value="4.7959905393644995" />
-      <entry key="M2" value="4.89530609621623" />
-      <entry key="M5" value="4.957453391203682" />
-      <entry key="M10" value="4.978613152925366" />
-      <entry key="M15" value="4.985716717161892" />
-      <entry key="M30" value="4.99284562768645" />
-      <entry key="H1" value="4.996419623879142" />
-      <entry key="H2" value="4.998209013541594" />
-      <entry key="H4" value="4.999104307057813" />
-      <entry key="D1" value="4.999850690095416" />
-      <entry key="W1" value="4.999978669333974" />
+      <entry key="MS100" value="1.0045640826033675" />
+      <entry key="MS500" value="1.4732989585817853" />
+      <entry key="S2" value="3.331283643126225" />
+      <entry key="S5" value="5.292306405926821" />
+      <entry key="S10" value="6.852634443745928" />
+      <entry key="S30" value="9.633605119275318" />
+      <entry key="S60" value="11.028018475537664" />
+      <entry key="M2" value="11.926394714218016" />
+      <entry key="M5" value="12.547157787194976" />
+      <entry key="M10" value="12.769461652613762" />
+      <entry key="M15" value="12.84537598158607" />
+      <entry key="M30" value="12.922217810826934" />
+      <entry key="H1" value="12.96099054950455" />
+      <entry key="H2" value="12.980465583776319" />
+      <entry key="H4" value="12.990225356354484" />
+      <entry key="D1" value="12.998369858925335" />
+      <entry key="W1" value="12.999767097371866" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS100" value="2.5343230649814617E-89" />
+      <entry key="MS500" value="1.9088526061301484E-18" />
+      <entry key="S2" value="3.717004602114358E-5" />
+      <entry key="S5" value="0.0169074160426903" />
+      <entry key="S10" value="0.13002852011266725" />
+      <entry key="S30" value="0.5066167446120445" />
+      <entry key="S60" value="0.7117701487222152" />
+      <entry key="M2" value="0.8436647134509153" />
+      <entry key="M5" value="0.9342604278885771" />
+      <entry key="M10" value="0.9665714810031264" />
+      <entry key="M15" value="0.9775882762970877" />
+      <entry key="M30" value="0.9887306388987286" />
+      <entry key="H1" value="0.9943493545523772" />
+      <entry key="H2" value="0.9971706747354621" />
+      <entry key="H4" value="0.9985843353144803" />
+      <entry key="D1" value="0.9997639165911598" />
+      <entry key="W1" value="0.9999662703858683" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9338542035857009" />
-      <entry key="MS500" value="1.2781973395667536" />
-      <entry key="S2" value="2.5037062167902246" />
-      <entry key="S5" value="3.4098445975240956" />
-      <entry key="S10" value="3.9945388907357398" />
-      <entry key="S30" value="4.594299206854097" />
-      <entry key="S60" value="4.7861639806689205" />
-      <entry key="M2" value="4.890137830241973" />
-      <entry key="M5" value="4.955321475078739" />
-      <entry key="M10" value="4.977536129464541" />
-      <entry key="M15" value="4.9849962200671225" />
-      <entry key="M30" value="4.992484132746899" />
-      <entry key="H1" value="4.996238563744798" />
-      <entry key="H2" value="4.9981184051745835" />
-      <entry key="H4" value="4.999058983282613" />
-      <entry key="D1" value="4.999843133410392" />
-      <entry key="W1" value="4.99997758974085" />
+      <entry key="MS100" value="0.839173713573796" />
+      <entry key="MS500" value="1.4287190361214606" />
+      <entry key="S2" value="3.3100247742372386" />
+      <entry key="S5" value="5.290950749499536" />
+      <entry key="S10" value="6.953031704384004" />
+      <entry key="S30" value="10.105127298091183" />
+      <entry key="S60" value="11.714748510489564" />
+      <entry key="M2" value="12.75504041904123" />
+      <entry key="M5" value="13.474709285468704" />
+      <entry key="M10" value="13.73255223025544" />
+      <entry key="M15" value="13.820614808045665" />
+      <entry key="M30" value="13.90975910916535" />
+      <entry key="H1" value="13.954741543483964" />
+      <entry key="H2" value="13.977336151067911" />
+      <entry key="H4" value="13.988659405582373" />
+      <entry key="D1" value="13.99810869551359" />
+      <entry key="W1" value="13.999729784107982" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,26 +111,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Docker.Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Docker.Dockerfile.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "Databaseeder",
+    "git.auto.fetch.suggestion.counter": "1",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Docker.Dockerfile">
     <configuration name="GeorgiaTechLibrary: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" />
@@ -211,7 +216,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="Databaseeder" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -220,7 +237,8 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Setting up project" />
-    <option name="LAST_COMMIT_MESSAGE" value="Setting up project" />
+    <MESSAGE value="Added file for seeding database" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added file for seeding database" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
