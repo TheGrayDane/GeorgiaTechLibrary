@@ -15,7 +15,26 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="Setting up project" />
+    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.dockerignore" beforeDir="false" afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/indexLayout.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/indexLayout.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/WeatherForecastController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/WeatherForecastController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.http" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.http" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.slnx" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.slnx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Properties/launchSettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Properties/launchSettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WeatherForecast.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WeatherForecast.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/appsettings.Development.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/appsettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker-compose.override.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../docker-compose.override.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../docker-compose.yml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -216,6 +235,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Setting up project" />
+    <option name="LAST_COMMIT_MESSAGE" value="Setting up project" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

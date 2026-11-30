@@ -29,22 +29,22 @@ services:
     networks:
       BackEnd:
         ipv4_address: 172.28.0.11
-  apigateway:
-    container_name: ApiGateway
-    #image: ${DOCKER_REGISTRY-}apigateway
-    build:
-      context: ./EvenCampHQ/Services/Gateway
-      dockerfile: Dockerfile
-    ports:
-      - "8080:8080"
-    networks:
-      BackEnd:
-        ipv4_address: 172.28.0.40
-    depends_on:
-      postgres:
-        condition: service_started
-      rabbitmq:
-        condition: service_started
+#  apigateway:
+#    container_name: ApiGateway
+#    #image: ${DOCKER_REGISTRY-}apigateway
+#    build:
+#      context: ./EvenCampHQ/Services/Gateway
+#      dockerfile: Dockerfile
+#    ports:
+#      - "8080:8080"
+#    networks:
+#      BackEnd:
+#        ipv4_address: 172.28.0.40
+#    depends_on:
+#      postgres:
+#        condition: service_started
+#      rabbitmq:
+#        condition: service_started
 
 volumes:
   postgres_data: {}
