@@ -34,6 +34,9 @@
     &quot;accountId&quot;: &quot;92b37a83-88e1-4be0-82b0-79eacec29e16&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/1796a17c664a402cb8ceb139442371165d28/3e/ae7c84ad/AuthorizationAppBuilderExtensions.cs" root0="SKIP_HIGHLIGHTING" />
+  </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
