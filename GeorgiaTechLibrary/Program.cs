@@ -1,3 +1,5 @@
+using GeorgiaTechLibrary.Seeder;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -12,7 +14,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-} 
+    var seeder = new DbSeeder(builder.Configuration);
+    await seeder.Seed();
+}
 
 app.UseHttpsRedirection();
 

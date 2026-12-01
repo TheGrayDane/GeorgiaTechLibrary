@@ -15,11 +15,26 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="" />
+    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/jsonSchemas.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/jsonSchemas.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Seeder/DbSeeder.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Seeder/DbSeeder.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/appsettings.Development.json" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="70fe451e-f2c6-4fd4-bcbe-0614b0e1eed8" value="" />
+    </colors>
+  </component>
+  <component name="DpaMonitoringSettings">
+    <option name="firstShow" value="false" />
   </component>
   <component name="Git.Settings">
     <option name="INCOMING_COMMITS_CHECK_STRATEGY" value="FETCH" />
@@ -41,65 +56,67 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/1796a17c664a402cb8ceb139442371165d28/3e/ae7c84ad/AuthorizationAppBuilderExtensions.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/aac807461f2f4e53a9fca37b24ef248617200/df/34f5e810/WebApplicationBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/f069aab5e9dba9d3314940ee74a07e9797338a7ecac7869f43a3de557728/NpgsqlConnector.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0045640826033675" />
-      <entry key="MS500" value="1.4732989585817853" />
-      <entry key="S2" value="3.331283643126225" />
-      <entry key="S5" value="5.292306405926821" />
-      <entry key="S10" value="6.852634443745928" />
-      <entry key="S30" value="9.633605119275318" />
-      <entry key="S60" value="11.028018475537664" />
-      <entry key="M2" value="11.926394714218016" />
-      <entry key="M5" value="12.547157787194976" />
-      <entry key="M10" value="12.769461652613762" />
-      <entry key="M15" value="12.84537598158607" />
-      <entry key="M30" value="12.922217810826934" />
-      <entry key="H1" value="12.96099054950455" />
-      <entry key="H2" value="12.980465583776319" />
-      <entry key="H4" value="12.990225356354484" />
-      <entry key="D1" value="12.998369858925335" />
-      <entry key="W1" value="12.999767097371866" />
+      <entry key="MS100" value="1.0000002855011711" />
+      <entry key="MS500" value="1.0491045740315548" />
+      <entry key="S2" value="1.485047543711576" />
+      <entry key="S5" value="1.934340442881505" />
+      <entry key="S10" value="2.395921188508696" />
+      <entry key="S30" value="3.180921245265628" />
+      <entry key="S60" value="3.533485630250437" />
+      <entry key="M2" value="3.750023812348241" />
+      <entry key="M5" value="3.895628027235818" />
+      <entry key="M10" value="3.957808576715321" />
+      <entry key="M15" value="4.2283589977895755" />
+      <entry key="M30" value="11.35132438099721" />
+      <entry key="H1" value="45.37342244334449" />
+      <entry key="H2" value="103.70559298853243" />
+      <entry key="H4" value="159.433661435264" />
+      <entry key="D1" value="229.51560678536197" />
+      <entry key="W1" value="244.4204196856216" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.5343230649814617E-89" />
-      <entry key="MS500" value="1.9088526061301484E-18" />
-      <entry key="S2" value="3.717004602114358E-5" />
-      <entry key="S5" value="0.0169074160426903" />
-      <entry key="S10" value="0.13002852011266725" />
-      <entry key="S30" value="0.5066167446120445" />
-      <entry key="S60" value="0.7117701487222152" />
-      <entry key="M2" value="0.8436647134509153" />
-      <entry key="M5" value="0.9342604278885771" />
-      <entry key="M10" value="0.9665714810031264" />
-      <entry key="M15" value="0.9775882762970877" />
-      <entry key="M30" value="0.9887306388987286" />
-      <entry key="H1" value="0.9943493545523772" />
-      <entry key="H2" value="0.9971706747354621" />
-      <entry key="H4" value="0.9985843353144803" />
-      <entry key="D1" value="0.9997639165911598" />
-      <entry key="W1" value="0.9999662703858683" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="4.984212391309135E-238" />
+      <entry key="S30" value="1.3053600536945194E-79" />
+      <entry key="S60" value="5.914489207531251E-40" />
+      <entry key="M2" value="4.2515758382240027E-20" />
+      <entry key="M5" value="4.706038166170076E-8" />
+      <entry key="M10" value="7.020710862473567E-4" />
+      <entry key="M15" value="0.019318699027997405" />
+      <entry key="M30" value="0.5762111912231906" />
+      <entry key="H1" value="3.26279543224689" />
+      <entry key="H2" value="7.844441156416231" />
+      <entry key="H4" value="12.196727008531232" />
+      <entry key="D1" value="17.644522909127893" />
+      <entry key="W1" value="18.800101611626463" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.839173713573796" />
-      <entry key="MS500" value="1.4287190361214606" />
-      <entry key="S2" value="3.3100247742372386" />
-      <entry key="S5" value="5.290950749499536" />
-      <entry key="S10" value="6.953031704384004" />
-      <entry key="S30" value="10.105127298091183" />
-      <entry key="S60" value="11.714748510489564" />
-      <entry key="M2" value="12.75504041904123" />
-      <entry key="M5" value="13.474709285468704" />
-      <entry key="M10" value="13.73255223025544" />
-      <entry key="M15" value="13.820614808045665" />
-      <entry key="M30" value="13.90975910916535" />
-      <entry key="H1" value="13.954741543483964" />
-      <entry key="H2" value="13.977336151067911" />
-      <entry key="H4" value="13.988659405582373" />
-      <entry key="D1" value="13.99810869551359" />
-      <entry key="W1" value="13.999729784107982" />
+      <entry key="MS100" value="0.26609268066362307" />
+      <entry key="MS500" value="0.8096495963859508" />
+      <entry key="S2" value="1.4036512904776706" />
+      <entry key="S5" value="1.8967870703614638" />
+      <entry key="S10" value="2.3752437518658267" />
+      <entry key="S30" value="3.1727751360818406" />
+      <entry key="S60" value="3.5290966034553626" />
+      <entry key="M2" value="3.7477285451386253" />
+      <entry key="M5" value="3.8946823332927676" />
+      <entry key="M10" value="3.9580250188248907" />
+      <entry key="M15" value="4.247216261562376" />
+      <entry key="M30" value="11.925290138110448" />
+      <entry key="H1" value="48.6302960417104" />
+      <entry key="H2" value="111.5430205263984" />
+      <entry key="H4" value="171.62496890424978" />
+      <entry key="D1" value="247.15882925890736" />
+      <entry key="W1" value="263.22032351556555" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -111,27 +128,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Docker.Dockerfile.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "Databaseeder",
-    "git.auto.fetch.suggestion.counter": "1",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Launch Settings Profile.GeorgiaTechLibrary: http.executor&quot;: &quot;Debug&quot;,
+    &quot;Docker.Dockerfile.executor&quot;: &quot;Debug&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Databaseeder&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.smartKeys_rider&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
+    ]
   }
-}]]></component>
-  <component name="RunManager" selected="Docker.Dockerfile">
+}</component>
+  <component name="RunManager" selected=".NET Launch Settings Profile.GeorgiaTechLibrary: http">
     <configuration name="GeorgiaTechLibrary: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net10.0" />
@@ -238,7 +261,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Setting up project" />
     <MESSAGE value="Added file for seeding database" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added file for seeding database" />
+    <MESSAGE value="Added support for postgresql" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added support for postgresql" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -255,6 +279,45 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Seeder/DbSeeder.cs</url>
+          <line>25</line>
+          <properties documentPath="$PROJECT_DIR$/Seeder/DbSeeder.cs" containingFunctionPresentation="Method 'SetUpCustomers'">
+            <startOffsets>
+              <option value="671" />
+            </startOffsets>
+            <endOffsets>
+              <option value="734" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Seeder/DbSeeder.cs</url>
+          <line>29</line>
+          <properties documentPath="$PROJECT_DIR$/Seeder/DbSeeder.cs" containingFunctionPresentation="Method 'SetUpCustomers'">
+            <startOffsets>
+              <option value="890" />
+            </startOffsets>
+            <endOffsets>
+              <option value="916" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Seeder/DbSeeder.cs</url>
+          <line>12</line>
+          <properties documentPath="$PROJECT_DIR$/Seeder/DbSeeder.cs" containingFunctionPresentation="Constructor 'DbSeeder'">
+            <startOffsets>
+              <option value="314" />
+            </startOffsets>
+            <endOffsets>
+              <option value="379" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
