@@ -2,11 +2,14 @@ using System.Text;
 using GeorgiaTechLibrary.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using GeorgiaTechLibrary.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+// Register application health checks
+builder.Services.AddApplicationHealthChecks(builder.Configuration);
 
 var jwt = new JwtSettings();
 jwt.Key = builder.Configuration["JwtSettings:Secret"];
@@ -46,11 +49,14 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-} 
+}
 
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Map health check endpoints
+app.MapApplicationHealthChecks();
 
 app.Run();
