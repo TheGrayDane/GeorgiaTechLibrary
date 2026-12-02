@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GeorgiaTechLibrary.Controllers;
 
-
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
@@ -18,7 +17,6 @@ public class BookController : ControllerBase
                 Message = $"Hello {foo}!",
                 IsLoggedIn = true,
             }
-            );
+        );
     }
-    
 }

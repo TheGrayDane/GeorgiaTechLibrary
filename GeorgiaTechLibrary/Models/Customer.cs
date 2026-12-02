@@ -1,6 +1,5 @@
 using System.Security.Cryptography;
 using System.Text;
-using GeorgiaTechLibrary.Services;
 using Npgsql;
 using Microsoft.Extensions.Configuration;
 
@@ -10,7 +9,6 @@ public class Customer
 {
     public Guid CustomerId { get; set; }
     public string Email { get; set; }
-    public string Password { get; set; }
 }
 
 public class LoginRequest
