@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../src/WarehouseService/WarehouseService.csproj" Id="a9b7948a-4b13-4a14-a7ec-c0b369d08359" />
   <Project Path="GeorgiaTechLibrary.csproj" />
 </Solution>
