@@ -16,14 +16,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Models/JwtSettings.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/AuthController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/AuthController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/BookController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/BookController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Models/Customer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Models/Customer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/TokenService.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,61 +62,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.570185677643692E-219" />
-      <entry key="S2" value="2.60006054606301E-55" />
-      <entry key="S5" value="1.4657133239334135E-22" />
-      <entry key="S10" value="1.2486150045292749E-11" />
-      <entry key="S30" value="5.575868027995032E-4" />
-      <entry key="S60" value="0.08011903295939872" />
-      <entry key="M2" value="1.1636173991657905" />
-      <entry key="M5" value="7.313740767607857" />
-      <entry key="M10" value="16.184127666966646" />
-      <entry key="M15" value="22.130080649685887" />
-      <entry key="M30" value="31.556694153323534" />
-      <entry key="H1" value="40.8623647506596" />
-      <entry key="H2" value="69.23143311341099" />
-      <entry key="H4" value="152.55193685224563" />
-      <entry key="D1" value="461.91029167443565" />
-      <entry key="W1" value="581.5916957763886" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
       <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000075366" />
-      <entry key="S30" value="1.0004849628345038" />
-      <entry key="S60" value="1.0597045256445965" />
-      <entry key="M2" value="1.7636871570783468" />
-      <entry key="M5" value="5.049000404082323" />
-      <entry key="M10" value="8.674667610670872" />
-      <entry key="M15" value="10.714945768233314" />
-      <entry key="M30" value="13.7126011873155" />
-      <entry key="H1" value="16.392936268533198" />
-      <entry key="H2" value="21.547222477820206" />
-      <entry key="H4" value="33.21255521541655" />
-      <entry key="D1" value="69.48482012444678" />
-      <entry key="W1" value="82.49232484349666" />
+      <entry key="S10" value="1.0000000002293532" />
+      <entry key="S30" value="1.0017883999704624" />
+      <entry key="S60" value="1.0945526793354823" />
+      <entry key="M2" value="1.6875607442224427" />
+      <entry key="M5" value="3.2610238830922205" />
+      <entry key="M10" value="4.377980891246697" />
+      <entry key="M15" value="5.054474754215057" />
+      <entry key="M30" value="8.503121546132029" />
+      <entry key="H1" value="18.533958302075924" />
+      <entry key="H2" value="44.666675683535765" />
+      <entry key="H4" value="120.16529995870793" />
+      <entry key="D1" value="446.1649190930885" />
+      <entry key="W1" value="583.5996374197321" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.5016880769163927E-181" />
+      <entry key="S30" value="5.3178629804830065E-61" />
+      <entry key="S60" value="7.72588212620859E-31" />
+      <entry key="M2" value="1.5059244927536923E-15" />
+      <entry key="M5" value="4.739778680821861E-6" />
+      <entry key="M10" value="0.008404834607319361" />
+      <entry key="M15" value="0.10491579194394068" />
+      <entry key="M30" value="1.3568920197724401" />
+      <entry key="H1" value="5.15667157000556" />
+      <entry key="H2" value="12.085027877545901" />
+      <entry key="H4" value="24.873131722554227" />
+      <entry key="D1" value="66.21574976971276" />
+      <entry key="W1" value="81.92637481757475" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0018350053695586157" />
-      <entry key="MS500" value="0.2836138712339885" />
-      <entry key="S2" value="0.729763044896567" />
-      <entry key="S5" value="0.881602365474992" />
-      <entry key="S10" value="0.9389368272194633" />
-      <entry key="S30" value="0.9802302254566393" />
-      <entry key="S60" value="1.1274308854955626" />
-      <entry key="M2" value="2.9058336378917353" />
-      <entry key="M5" value="12.314316299320712" />
-      <entry key="M10" value="24.808147516869177" />
-      <entry key="M15" value="32.80068309984522" />
-      <entry key="M30" value="45.2391472860067" />
-      <entry key="H1" value="57.23663985192026" />
-      <entry key="H2" value="90.76563398744413" />
-      <entry key="H4" value="185.75341666583438" />
-      <entry key="D1" value="531.3907336510138" />
-      <entry key="W1" value="664.0832618397627" />
+      <entry key="MS100" value="0.004910208494225893" />
+      <entry key="MS500" value="0.3453186120359642" />
+      <entry key="S2" value="0.7665756089322732" />
+      <entry key="S5" value="0.8991289860967502" />
+      <entry key="S10" value="0.9482241225161225" />
+      <entry key="S30" value="0.9842097296377206" />
+      <entry key="S60" value="1.0853840135361146" />
+      <entry key="M2" value="1.6818868884455778" />
+      <entry key="M5" value="3.257616246493419" />
+      <entry key="M10" value="4.38423195357084" />
+      <entry key="M15" value="5.157438637080112" />
+      <entry key="M30" value="9.856206130486816" />
+      <entry key="H1" value="23.68432955427605" />
+      <entry key="H2" value="56.74418043011407" />
+      <entry key="H4" value="145.03002611541874" />
+      <entry key="D1" value="512.3764780046829" />
+      <entry key="W1" value="665.5252559886619" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -133,33 +128,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Launch Settings Profile.GeorgiaTechLibrary: http.executor&quot;: &quot;Debug&quot;,
-    &quot;Docker.Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;CustomerAuth&quot;,
-    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Launch Settings Profile.GeorgiaTechLibrary: http.executor": "Debug",
+    "Docker.Dockerfile.executor": "Debug",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "#31 on CustomerAuth",
+    "git.auto.fetch.suggestion.counter": "1",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;postgresql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
     ]
   }
-}</component>
-  <component name="RunManager" selected=".NET Launch Settings Profile.GeorgiaTechLibrary: http">
+}]]></component>
+  <component name="RunManager" selected="Docker.Dockerfile">
     <configuration name="GeorgiaTechLibrary: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net10.0" />
@@ -254,7 +249,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Setting up project" />
     <MESSAGE value="comit before reworking auth" />
-    <option name="LAST_COMMIT_MESSAGE" value="comit before reworking auth" />
+    <MESSAGE value="Login working" />
+    <option name="LAST_COMMIT_MESSAGE" value="Login working" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
