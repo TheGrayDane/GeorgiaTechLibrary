@@ -1,15 +1,21 @@
-﻿namespace WarehouseService.Models;
-
-public class StockReservation
+﻿namespace WarehouseService.Models
 {
-    public Guid Id { get; set; }
+    public class StockReservation
+    {
+        public Guid Id { get; set; }
 
-    public Guid OrderId { get; set; }
+        // Links the reservation to the original order in Order Service.
+        public Guid OrderId { get; set; }
 
-    public ReservationStatus Status { get; set; }
+        // Represents the overall outcome of the stock reservation.
+        public ReservationStatus Status { get; set; }
+            = ReservationStatus.Pending;
 
-    public DateTimeOffset CreatedAt { get; set; }
+        // Records when the reservation was created.
+        public DateTimeOffset CreatedAt { get; set; }
 
-    public ICollection<StockReservationItem> Items { get; set; }
-        = new List<StockReservationItem>();
+        // Contains the reservation result for each order line.
+        public ICollection<StockReservationItem> Items { get; set; }
+            = new List<StockReservationItem>();
+    }
 }
