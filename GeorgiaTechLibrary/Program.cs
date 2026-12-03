@@ -1,4 +1,5 @@
-﻿using GeorgiaTechLibrary.Middleware;
+using GeorgiaTechLibrary.Extensions;
+using GeorgiaTechLibrary.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,9 @@ builder.Logging.AddJsonConsole(options =>
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+// Register application health checks
+builder.Services.AddApplicationHealthChecks(builder.Configuration);
+
 var app = builder.Build();
 
 // Register request logging middleware
@@ -32,5 +36,9 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Map health check endpoints
+app.MapApplicationHealthChecks();
+
 
 app.Run();
