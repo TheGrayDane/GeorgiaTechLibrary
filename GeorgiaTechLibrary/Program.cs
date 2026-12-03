@@ -3,11 +3,23 @@ using GeorgiaTechLibrary.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using GeorgiaTechLibrary.Extensions;
+using GeorgiaTechLibrary.Extensions;
+using GeorgiaTechLibrary.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Logging.ClearProviders();
+
+builder.Logging.AddJsonConsole(options =>
+{
+    options.IncludeScopes = true;
+    options.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
+    options.UseUtcTimestamp = true;
+});
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
 // Register application health checks
 builder.Services.AddApplicationHealthChecks(builder.Configuration);
 
@@ -55,6 +67,9 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Register request logging middleware
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 // Map health check endpoints
 app.MapApplicationHealthChecks();
