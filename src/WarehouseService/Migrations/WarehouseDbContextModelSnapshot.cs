@@ -26,25 +26,39 @@ namespace WarehouseService.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
 
                     b.Property<int>("AvailableQuantity")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("available_quantity");
 
                     b.Property<Guid>("BookId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("book_id");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
 
                     b.Property<Guid>("SellerId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("seller_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_inventory_items");
+
+                    b.HasIndex("ProductId")
+                        .IsUnique()
+                        .HasDatabaseName("ux_inventory_product_id");
 
                     b.HasIndex("BookId", "SellerId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("ux_inventory_book_seller");
 
-                    b.ToTable("InventoryItems", t =>
+                    b.ToTable("inventory_items", null, t =>
                         {
-                            t.HasCheckConstraint("CK_InventoryItem_AvailableQuantity", "\"AvailableQuantity\" >= 0");
+                            t.HasCheckConstraint("ck_inventory_available_quantity", "available_quantity >= 0");
                         });
                 });
 
@@ -52,50 +66,84 @@ namespace WarehouseService.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
 
                     b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
 
                     b.Property<Guid>("OrderId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("order_id");
 
                     b.Property<int>("Status")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_stock_reservations");
 
                     b.HasIndex("OrderId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("ux_reservation_order_id");
 
-                    b.ToTable("StockReservations");
+                    b.ToTable("stock_reservations", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_reservation_status", "status IN (1, 2, 3, 4)");
+                        });
                 });
 
             modelBuilder.Entity("WarehouseService.Models.StockReservationItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
 
-                    b.Property<Guid>("InventoryItemId")
-                        .HasColumnType("uuid");
+                    b.Property<Guid?>("InventoryItemId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("inventory_item_id");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("integer");
+                    b.Property<int>("LineNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_number");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.Property<int>("RequestedQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("requested_quantity");
 
                     b.Property<Guid>("ReservationId")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("reservation_id");
 
-                    b.HasKey("Id");
+                    b.Property<int>("ReservedQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("reserved_quantity");
 
-                    b.HasIndex("InventoryItemId");
+                    b.HasKey("Id")
+                        .HasName("pk_stock_reservation_items");
 
-                    b.HasIndex("ReservationId", "InventoryItemId")
-                        .IsUnique();
+                    b.HasIndex("InventoryItemId")
+                        .HasDatabaseName("ix_reservation_item_inventory_id");
 
-                    b.ToTable("StockReservationItems", t =>
+                    b.HasIndex("ReservationId", "LineNumber")
+                        .IsUnique()
+                        .HasDatabaseName("ux_reservation_item_line");
+
+                    b.ToTable("stock_reservation_items", null, t =>
                         {
-                            t.HasCheckConstraint("CK_StockReservationItem_Quantity", "\"Quantity\" > 0");
+                            t.HasCheckConstraint("ck_reservation_item_inventory_required", "inventory_item_id IS NOT NULL OR reserved_quantity = 0");
+
+                            t.HasCheckConstraint("ck_reservation_item_line_number", "line_number > 0");
+
+                            t.HasCheckConstraint("ck_reservation_item_requested_quantity", "requested_quantity > 0");
+
+                            t.HasCheckConstraint("ck_reservation_item_reserved_quantity", "reserved_quantity >= 0 AND reserved_quantity <= requested_quantity");
                         });
                 });
 
@@ -105,13 +153,14 @@ namespace WarehouseService.Migrations
                         .WithMany()
                         .HasForeignKey("InventoryItemId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .HasConstraintName("fk_reservation_item_inventory");
 
                     b.HasOne("WarehouseService.Models.StockReservation", "Reservation")
                         .WithMany("Items")
                         .HasForeignKey("ReservationId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_reservation_item_reservation");
 
                     b.Navigation("InventoryItem");
 

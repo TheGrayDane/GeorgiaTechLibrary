@@ -1,17 +1,4 @@
 services:
-  warehouse-db:
-    container_name: Warehouse.PostgreSql
-    image: postgres:17
-    environment:
-      POSTGRES_USER: ${WAREHOUSE_DB_USER}
-      POSTGRES_PASSWORD: ${WAREHOUSE_DB_PASSWORD}
-      POSTGRES_DB: warehouse_db
-    ports:
-      - "127.0.0.1:5433:5432"
-    volumes:
-      - warehouse_db_data:/var/lib/postgresql/data
-    networks:
-      - BackEnd
   rabbitmq:
     container_name: RabbitMQ
     image: rabbitmq:3-management
@@ -64,7 +51,6 @@ volumes:
   postgres_data: {}
   rabbitmq_data: {}
   rabbitmq_logs: {}
-  warehouse_db_data: {}
 networks:
   BackEnd:
     name: BackEnd
