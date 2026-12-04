@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using WarehouseService.Data;
+using WarehouseService.Validation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,9 @@ builder.Services.AddDbContext<WarehouseDbContext>(options =>
         builder.Configuration.GetConnectionString("WarehouseDb")));
 
 var app = builder.Build();
+
+// Register the stateless validator for reuse across the application.
+builder.Services.AddSingleton<OrderMessageValidator>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
