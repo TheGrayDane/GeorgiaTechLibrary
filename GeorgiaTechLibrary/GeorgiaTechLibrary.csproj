@@ -25,4 +25,10 @@
     <Folder Include="Services\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="OrderService\obj\OrderService.csproj.nuget.dgspec.json" />
+    <_ContentIncludedByDefault Remove="OrderService\obj\project.assets.json" />
+    <_ContentIncludedByDefault Remove="OrderService\obj\project.packagespec.json" />
+  </ItemGroup>
+
 </Project>
