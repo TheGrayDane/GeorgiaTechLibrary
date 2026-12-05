@@ -282,6 +282,21 @@ order = OrderMessageValidator.Deserialize(
             return;
         }
 
+        var correlationId =
+            string.IsNullOrWhiteSpace(delivery.BasicProperties.CorrelationId)
+                ? order.OrderId.ToString()
+                : delivery.BasicProperties.CorrelationId;
+
+        using var scope = _logger.BeginScope(
+            new Dictionary<string, object>
+            {
+                ["CorrelationId"] = correlationId,
+                ["OrderId"] = order.OrderId,
+                ["MessageId"] = order.MessageId
+            });
+
+        _logger.LogInformation("Processing approved order");
+
         var processed = await ProcessWithRetryAsync(order, token);
 
         token.ThrowIfCancellationRequested();
