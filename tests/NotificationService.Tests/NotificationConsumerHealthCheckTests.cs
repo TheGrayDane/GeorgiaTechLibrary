@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using NotificationService.Extensions;
 using NotificationService.Messaging;
-using NotificationService.Messaging.Consumers;
+using NotificationService.Workers;
 
 namespace NotificationService.Tests;
 
@@ -22,16 +22,10 @@ public sealed class NotificationConsumerHealthCheckTests
                 Enabled = false
             });
 
-        using var connectionService = CreateConnectionService();
-
-        using var consumer = CreateConsumer(
-            services,
-            connectionService,
-            options);
+        using var worker = CreateWorker(services, options);
 
         var healthCheck = new NotificationConsumerHealthCheck(
-            consumer,
-            options);
+            worker, options);
 
         var result = await healthCheck.CheckHealthAsync(
             new HealthCheckContext());
@@ -42,7 +36,7 @@ public sealed class NotificationConsumerHealthCheckTests
             "Notification consumer is disabled by configuration.",
             result.Description);
 
-        Assert.False(consumer.IsSubscribed);
+        Assert.False(worker.IsSubscribed);
     }
 
     [Fact]
@@ -57,16 +51,10 @@ public sealed class NotificationConsumerHealthCheckTests
                 Enabled = true
             });
 
-        using var connectionService = CreateConnectionService();
-
-        using var consumer = CreateConsumer(
-            services,
-            connectionService,
-            options);
+        using var worker = CreateWorker(services, options);
 
         var healthCheck = new NotificationConsumerHealthCheck(
-            consumer,
-            options);
+            worker, options);
 
         var result = await healthCheck.CheckHealthAsync(
             new HealthCheckContext());
@@ -77,11 +65,11 @@ public sealed class NotificationConsumerHealthCheckTests
             "Notification consumer subscription is unavailable.",
             result.Description);
 
-        Assert.False(consumer.IsSubscribed);
+        Assert.False(worker.IsSubscribed);
     }
 
     [Fact]
-    public void ConsumerWithoutConnection_IsNotSubscribed()
+    public void WorkerWithoutConnection_IsNotSubscribed()
     {
         using var services = new ServiceCollection()
             .BuildServiceProvider();
@@ -92,38 +80,20 @@ public sealed class NotificationConsumerHealthCheckTests
                 Enabled = true
             });
 
-        using var connectionService = CreateConnectionService();
+        using var worker = CreateWorker(services, options);
 
-        using var consumer = CreateConsumer(
-            services,
-            connectionService,
-            options);
-
-        Assert.False(connectionService.IsConnected);
-        Assert.False(consumer.IsSubscribed);
+        Assert.False(worker.IsConnected);
+        Assert.False(worker.IsSubscribed);
     }
 
-    private static RabbitMqConnectionService CreateConnectionService()
-    {
-        return new RabbitMqConnectionService(
-            Options.Create(new RabbitMqOptions()),
-            NullLogger<RabbitMqConnectionService>.Instance);
-    }
-
-    private static NotificationConsumer CreateConsumer(
+    private static NotificationWorker CreateWorker(
         IServiceProvider services,
-        RabbitMqConnectionService connectionService,
         IOptions<NotificationConsumerOptions> options)
     {
-        var topology = new RabbitMqTopology(
+        return new NotificationWorker(
+            Options.Create(new RabbitMqOptions()),
             options,
-            NullLogger<RabbitMqTopology>.Instance);
-
-        return new NotificationConsumer(
-            connectionService,
-            topology,
             services.GetRequiredService<IServiceScopeFactory>(),
-            options,
-            NullLogger<NotificationConsumer>.Instance);
+            NullLogger<NotificationWorker>.Instance);
     }
 }

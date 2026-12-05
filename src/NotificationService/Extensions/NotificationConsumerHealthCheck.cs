@@ -1,20 +1,20 @@
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 using NotificationService.Messaging;
-using NotificationService.Messaging.Consumers;
+using NotificationService.Workers;
 
 namespace NotificationService.Extensions;
 
 public sealed class NotificationConsumerHealthCheck : IHealthCheck
 {
-    private readonly NotificationConsumer _consumer;
+    private readonly NotificationWorker _worker;
     private readonly NotificationConsumerOptions _options;
 
     public NotificationConsumerHealthCheck(
-        NotificationConsumer consumer,
+        NotificationWorker worker,
         IOptions<NotificationConsumerOptions> options)
     {
-        _consumer = consumer;
+        _worker = worker;
         _options = options.Value;
     }
 
@@ -29,15 +29,11 @@ public sealed class NotificationConsumerHealthCheck : IHealthCheck
                     "Notification consumer is disabled by configuration."));
         }
 
-        if (_consumer.IsSubscribed)
-        {
-            return Task.FromResult(
-                HealthCheckResult.Healthy(
-                    "Notification consumer subscription is active."));
-        }
-
         return Task.FromResult(
-            HealthCheckResult.Unhealthy(
-                "Notification consumer subscription is unavailable."));
+            _worker.IsSubscribed
+                ? HealthCheckResult.Healthy(
+                    "Notification consumer subscription is active.")
+                : HealthCheckResult.Unhealthy(
+                    "Notification consumer subscription is unavailable."));
     }
 }
