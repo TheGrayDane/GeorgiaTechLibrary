@@ -4,7 +4,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 
-namespace OrderServicd.Workers;
+namespace OrderService.Workers;
 
 public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : BackgroundService
 {

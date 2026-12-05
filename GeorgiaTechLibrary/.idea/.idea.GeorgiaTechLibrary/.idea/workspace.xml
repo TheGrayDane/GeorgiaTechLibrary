@@ -6,7 +6,7 @@
     <projectFile kind="Docker">GeorgiaTechLibrary.csproj</projectFile>
     <projectFile profileName="http">GeorgiaTechLibrary.csproj</projectFile>
     <projectFile profileName="https">GeorgiaTechLibrary.csproj</projectFile>
-    <projectFile>OrderService/OrderService.csproj</projectFile>
+    <projectFile kind="Docker">OrderService/OrderService.csproj</projectFile>
   </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
@@ -18,13 +18,14 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/../OrderServicd/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../OrderServicd/Workers/QueueWorker.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../OrderServicd/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/jsonSchemas.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/jsonSchemas.xml" afterDir="false" />
+    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="Merge branch 'OrderService' of https://github.com/TheGrayDane/GeorgiaTechLibrary into OrderService&#10;# Please enter a commit message to explain why this merge is necessary,&#10;# especially if it merges an updated upstream into a topic branch.&#10;#&#10;# Lines starting with '#' will be ignored, and an empty message aborts&#10;# the commit.">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.slnx" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.slnx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderServicd/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderServicd/OrderServicd.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/OrderService.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderServicd/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderServicd/Workers/QueueWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderServicd/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,60 +77,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000006009945958" />
-      <entry key="S5" value="1.0101761474988844" />
-      <entry key="S10" value="1.24489695451132" />
-      <entry key="S30" value="4.613303553171187" />
-      <entry key="S60" value="9.088860424353669" />
-      <entry key="M2" value="14.115127288960895" />
-      <entry key="M5" value="20.07790248814435" />
-      <entry key="M10" value="24.060192523283945" />
-      <entry key="M15" value="28.457713077282115" />
-      <entry key="M30" value="50.90175873446205" />
-      <entry key="H1" value="97.31821748678296" />
-      <entry key="H2" value="159.76272282055302" />
-      <entry key="H4" value="255.68129948316994" />
-      <entry key="D1" value="626.7745334324605" />
-      <entry key="W1" value="790.7673374091479" />
+      <entry key="MS500" value="1.000014924064231" />
+      <entry key="S2" value="1.0621543855420759" />
+      <entry key="S5" value="1.3291460980139138" />
+      <entry key="S10" value="1.5737125569602899" />
+      <entry key="S30" value="1.8309453238208" />
+      <entry key="S60" value="1.9246099350450818" />
+      <entry key="M2" value="2.3646355731834223" />
+      <entry key="M5" value="6.369790587071138" />
+      <entry key="M10" value="14.242645963511412" />
+      <entry key="M15" value="21.119163334954084" />
+      <entry key="M30" value="43.93617616109144" />
+      <entry key="H1" value="90.33144209863445" />
+      <entry key="H2" value="156.02059180289484" />
+      <entry key="H4" value="255.29330069851676" />
+      <entry key="D1" value="634.8410808573932" />
+      <entry key="W1" value="803.6957523931216" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="4.237659309899995E-38" />
-      <entry key="MS500" value="3.353209015547441E-8" />
-      <entry key="S2" value="0.014975294253157974" />
-      <entry key="S5" value="0.2922807852050704" />
-      <entry key="S10" value="0.9958116677922552" />
-      <entry key="S30" value="2.781766923610825" />
-      <entry key="S60" value="4.009769396683249" />
-      <entry key="M2" value="5.409790148560037" />
-      <entry key="M5" value="7.77054821722837" />
-      <entry key="M10" value="9.49373944522839" />
-      <entry key="M15" value="10.689375510933717" />
-      <entry key="M30" value="14.93955438601133" />
-      <entry key="H1" value="23.403487428349457" />
-      <entry key="H2" value="35.640043688807154" />
-      <entry key="H4" value="52.67195586436522" />
-      <entry key="D1" value="103.28295557937226" />
-      <entry key="W1" value="123.07999395899253" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.7641906929461784E-179" />
+      <entry key="S5" value="5.919394977402463E-72" />
+      <entry key="S10" value="4.4814209250375E-36" />
+      <entry key="S30" value="4.592687699211815E-12" />
+      <entry key="S60" value="5.1521972889295305E-6" />
+      <entry key="M2" value="0.006132209203575402" />
+      <entry key="M5" value="0.5154971602603827" />
+      <entry key="M10" value="2.4452575986967124" />
+      <entry key="M15" value="4.3272355831691875" />
+      <entry key="M30" value="9.505320096890479" />
+      <entry key="H1" value="18.66788553608324" />
+      <entry key="H2" value="31.830649722835982" />
+      <entry key="H4" value="49.77750024280665" />
+      <entry key="D1" value="102.31459676876716" />
+      <entry key="W1" value="122.91447459235128" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3943961337728884E-5" />
-      <entry key="MS500" value="0.10687527817194574" />
-      <entry key="S2" value="0.5810121876632879" />
-      <entry key="S5" value="1.0306230124022422" />
-      <entry key="S10" value="1.949851064674952" />
-      <entry key="S30" value="7.0853435993348235" />
-      <entry key="S60" value="12.859860854344111" />
-      <entry key="M2" value="19.365570487210075" />
-      <entry key="M5" value="27.765088589774308" />
-      <entry key="M10" value="33.50581274763655" />
-      <entry key="M15" value="39.11100782757377" />
-      <entry key="M30" value="65.81371825164608" />
-      <entry key="H1" value="120.69761335163275" />
-      <entry key="H2" value="195.38310494619097" />
-      <entry key="H4" value="308.33764652490515" />
-      <entry key="D1" value="730.0516251908009" />
-      <entry key="W1" value="913.8463010917208" />
+      <entry key="MS100" value="0.006389859832482663" />
+      <entry key="MS500" value="0.3640120650978958" />
+      <entry key="S2" value="0.8386344547400925" />
+      <entry key="S5" value="1.2324770233134672" />
+      <entry key="S10" value="1.523960552859068" />
+      <entry key="S30" value="1.8140125501443836" />
+      <entry key="S60" value="1.9160998811309615" />
+      <entry key="M2" value="2.3662849216521535" />
+      <entry key="M5" value="6.877939101020005" />
+      <entry key="M10" value="16.6745460451013" />
+      <entry key="M15" value="25.431131570554815" />
+      <entry key="M30" value="53.42359650664899" />
+      <entry key="H1" value="108.97993616171767" />
+      <entry key="H2" value="187.83359316671402" />
+      <entry key="H4" value="305.05600544981263" />
+      <entry key="D1" value="737.1498613453599" />
+      <entry key="W1" value="926.6091970311691" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -180,7 +181,7 @@
       <option name="USE_MONO" value="0" />
       <option name="RUNTIME_ARGUMENTS" value="" />
       <option name="AUTO_ATTACH_CHILDREN" value="0" />
-      <option name="PROJECT_PATH" value="$PROJECT_DIR$/../OrderServicd/OrderServicd.csproj" />
+      <option name="PROJECT_PATH" value="$PROJECT_DIR$/../OrderService/OrderService.csproj" />
       <option name="PROJECT_EXE_PATH_TRACKING" value="1" />
       <option name="PROJECT_ARGUMENTS_TRACKING" value="1" />
       <option name="PROJECT_WORKING_DIRECTORY_TRACKING" value="1" />
@@ -269,6 +270,17 @@
       <EXTENSION ID="com.jetbrains.rider.docker.debug" isFastModeEnabled="true" isSslEnabled="false" />
       <method v="2" />
     </configuration>
+    <configuration name="OrderService/Dockerfile" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
+      <deployment type="dockerfile">
+        <settings>
+          <option name="containerName" value="orderservice" />
+          <option name="contextFolderPath" value="$PROJECT_DIR$" />
+          <option name="sourceFilePath" value="OrderService/Dockerfile" />
+        </settings>
+      </deployment>
+      <EXTENSION ID="com.jetbrains.rider.docker.debug" isFastModeEnabled="true" isSslEnabled="false" />
+      <method v="2" />
+    </configuration>
     <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
       <deployment type="dockerfile">
         <settings />
@@ -308,7 +320,8 @@
     <MESSAGE value="Setting up project" />
     <MESSAGE value="comit before reworking auth" />
     <MESSAGE value="Login working" />
-    <option name="LAST_COMMIT_MESSAGE" value="Login working" />
+    <MESSAGE value="Working reader in order service" />
+    <option name="LAST_COMMIT_MESSAGE" value="Working reader in order service" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
