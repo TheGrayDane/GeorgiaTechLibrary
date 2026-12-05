@@ -1,11 +1,10 @@
-
 using System.Text;
 using System.Text.Json;
-using NotificationService.Messaging;
+using NotificationService.Validation;
 
-namespace NotificationService.Tests;
+namespace NotificationService.Tests.DTOs;
 
-public sealed class OrderApprovedMessageDeserializerTests
+public class OrderMessageDtoTests
 {
     private const string JsonMessageId = "test-message-001";
 
@@ -32,14 +31,24 @@ public sealed class OrderApprovedMessageDeserializerTests
             },
             body = new
             {
-                orderId = OrderId,
-                items = new[]
+                ordreid = OrderId,
+                status = 3,
+                orderlinecount = 1,
+                quantitytotal = 1,
+                reservedtotal = 1,
+                totalamount = 100,
+                totaldiscount = 0,
+                ordrelines = new[]
                 {
                     new
                     {
-                        productId = Guid.NewGuid(),
-                        sellerId = SellerId,
-                        quantity = 1
+                        linenumber = 1,
+                        productid = Guid.NewGuid(),
+                        sellerid = SellerId,
+                        quantity = 1,
+                        reserved = 1,
+                        price = 100,
+                        discount = 0
                     }
                 }
             }
@@ -55,106 +64,78 @@ public sealed class OrderApprovedMessageDeserializerTests
             new { messageId, envelope });
     }
 
-    // MD01
     [Fact]
     public void ValidJson_DeserializesToApprovedOrder()
     {
-        var payload = CreatePayload();
-
-        var result =
-            OrderApprovedMessageDeserializer.Deserialize(payload);
+        var result = OrderMessageValidator.Deserialize(
+            CreatePayload());
 
         Assert.Equal(JsonMessageId, result.MessageId);
         Assert.Equal(OrderId, result.OrderId);
         Assert.Equal(SellerId, Assert.Single(result.SellerIds));
     }
 
-    // MD02
     [Fact]
     public void TransportMessageIdWithoutJsonMessageId_IsAccepted()
     {
-        var payload = CreatePayload(messageId: null);
+        var result = OrderMessageValidator.Deserialize(
+            CreatePayload(messageId: null),
+            "transport-message-001");
 
-        var result =
-            OrderApprovedMessageDeserializer.Deserialize(
-                payload,
-                "transport-message-001");
-
-        Assert.Equal(
-            "transport-message-001",
-            result.MessageId);
+        Assert.Equal("transport-message-001", result.MessageId);
     }
 
-    // MD03
     [Fact]
     public void MatchingMessageIds_AreAccepted()
     {
-        var payload = CreatePayload();
-
-        var result =
-            OrderApprovedMessageDeserializer.Deserialize(
-                payload,
-                JsonMessageId);
+        var result = OrderMessageValidator.Deserialize(
+            CreatePayload(), JsonMessageId);
 
         Assert.Equal(JsonMessageId, result.MessageId);
     }
 
-    // MD04
     [Fact]
     public void ConflictingMessageIds_AreRejected()
     {
-        var payload = CreatePayload();
-
         Assert.Throws<ArgumentException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload,
-                "different-message-id"));
+            () => OrderMessageValidator.Deserialize(
+                CreatePayload(), "different-message-id"));
     }
 
-    // MD05
     [Fact]
     public void MissingMessageIds_AreRejected()
     {
-        var payload = CreatePayload(messageId: null);
-
         Assert.Throws<ArgumentException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+            () => OrderMessageValidator.Deserialize(
+                CreatePayload(messageId: null)));
     }
 
-    // MD06
     [Fact]
     public void EmptyPayload_IsRejected()
     {
         Assert.Throws<ArgumentException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
+            () => OrderMessageValidator.Deserialize(
                 ReadOnlyMemory<byte>.Empty));
     }
 
-    // MD07
     [Fact]
     public void MalformedJson_IsRejected()
     {
-        var payload = Encoding.UTF8.GetBytes(
-            "{ invalid json");
+        var payload = Encoding.UTF8.GetBytes("{ invalid json");
 
         Assert.Throws<JsonException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+            () => OrderMessageValidator.Deserialize(payload));
     }
 
-    // MD08
     [Fact]
     public void NullJson_IsRejected()
     {
         var payload = Encoding.UTF8.GetBytes("null");
 
         Assert.Throws<JsonException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+            () => OrderMessageValidator.Deserialize(payload));
     }
 
-    // MD09
     [Fact]
     public void MissingEnvelope_IsRejected()
     {
@@ -165,12 +146,10 @@ public sealed class OrderApprovedMessageDeserializerTests
             }
             """);
 
-        Assert.Throws<JsonException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+        Assert.Throws<ArgumentException>(
+            () => OrderMessageValidator.Deserialize(payload));
     }
 
-    // MD10
     [Fact]
     public void MissingHeader_IsRejected()
     {
@@ -184,12 +163,10 @@ public sealed class OrderApprovedMessageDeserializerTests
             }
             """);
 
-        Assert.Throws<JsonException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+        Assert.Throws<ArgumentException>(
+            () => OrderMessageValidator.Deserialize(payload));
     }
 
-    // MD11
     [Fact]
     public void MissingBody_IsRejected()
     {
@@ -203,48 +180,37 @@ public sealed class OrderApprovedMessageDeserializerTests
             }
             """);
 
-        Assert.Throws<JsonException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+        Assert.Throws<ArgumentException>(
+            () => OrderMessageValidator.Deserialize(payload));
     }
 
-    // MD12
     [Fact]
     public void UnsupportedMessageType_IsRejected()
     {
-        var payload = CreatePayload(
-            messageType: "BookSold");
-
         Assert.Throws<ArgumentException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+            () => OrderMessageValidator.Deserialize(
+                CreatePayload(messageType: "BookSold")));
     }
 
-    // MD13
     [Fact]
     public void UnsupportedVersion_IsRejected()
     {
-        var payload = CreatePayload(version: "2.0");
-
         Assert.Throws<ArgumentException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
-                payload));
+            () => OrderMessageValidator.Deserialize(
+                CreatePayload(version: "2.0")));
     }
 
-    // MD14
     [Fact]
     public void InvalidGuidInJson_IsRejected()
     {
-        var payload = CreatePayload();
-
-        var json = Encoding.UTF8.GetString(payload)
+        var json = Encoding.UTF8.GetString(CreatePayload())
             .Replace(
                 OrderId.ToString(),
                 "invalid-guid",
                 StringComparison.Ordinal);
 
         Assert.Throws<JsonException>(
-            () => OrderApprovedMessageDeserializer.Deserialize(
+            () => OrderMessageValidator.Deserialize(
                 Encoding.UTF8.GetBytes(json)));
     }
 }

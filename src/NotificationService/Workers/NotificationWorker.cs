@@ -5,7 +5,7 @@ using NotificationService.Models;
 using NotificationService.Services;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-
+using NotificationService.Validation;
 namespace NotificationService.Workers;
 
 public sealed class NotificationWorker : BackgroundService
@@ -262,9 +262,9 @@ public sealed class NotificationWorker : BackgroundService
 
         try
         {
-            order = OrderApprovedMessageDeserializer.Deserialize(
-                delivery.Body,
-                delivery.BasicProperties.MessageId);
+order = OrderMessageValidator.Deserialize(
+    delivery.Body,
+    delivery.BasicProperties.MessageId);
         }
         catch (Exception exception)
             when (exception is JsonException or ArgumentException)
