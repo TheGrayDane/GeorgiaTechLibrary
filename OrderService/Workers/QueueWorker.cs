@@ -10,10 +10,10 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : Back
 {
     private readonly ILogger<QueueWorker> _log;
     private readonly string _host = config["RabbitMQ:Host"];
-    private readonly string _queue = config["RabbitMQ:Queue"];
+    private readonly string _queue = config["RabbitMQ:ReceivingQueue"];
     private readonly string _userName = config["RabbitMQ:UserName"];
     private readonly string _password = config["RabbitMQ:PassWord"];
-    private readonly int _maxConcurrent = config.GetValue("RabbitMQ:MaxConcurrent", 5);
+    private readonly int _maxConcurrent = config.GetValue("RabbitMQ:MaxConcurrent", 5);//get value from config, default 5
 
     /// <summary>
     /// Runs the queue handler in a loop, cancel with ctrl + c

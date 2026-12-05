@@ -18,14 +18,16 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="Merge branch 'OrderService' of https://github.com/TheGrayDane/GeorgiaTechLibrary into OrderService&#10;# Please enter a commit message to explain why this merge is necessary,&#10;# especially if it merges an updated upstream into a topic branch.&#10;#&#10;# Lines starting with '#' will be ignored, and an empty message aborts&#10;# the commit.">
+    <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../OrderService/Models/OrderMessage.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/jsonSchemas.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/jsonSchemas.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.slnx" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.slnx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderServicd/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderServicd/OrderServicd.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/OrderService.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderServicd/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderServicd/Workers/QueueWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderServicd/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/appsettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/OrderService.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/OrderService.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/Workers/OrderWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Workers/OrderWorker.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/appsettings.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,60 +79,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000014924064231" />
-      <entry key="S2" value="1.0621543855420759" />
-      <entry key="S5" value="1.3291460980139138" />
-      <entry key="S10" value="1.5737125569602899" />
-      <entry key="S30" value="1.8309453238208" />
-      <entry key="S60" value="1.9246099350450818" />
-      <entry key="M2" value="2.3646355731834223" />
-      <entry key="M5" value="6.369790587071138" />
-      <entry key="M10" value="14.242645963511412" />
-      <entry key="M15" value="21.119163334954084" />
-      <entry key="M30" value="43.93617616109144" />
-      <entry key="H1" value="90.33144209863445" />
-      <entry key="H2" value="156.02059180289484" />
-      <entry key="H4" value="255.29330069851676" />
-      <entry key="D1" value="634.8410808573932" />
-      <entry key="W1" value="803.6957523931216" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000000016" />
+      <entry key="S5" value="1.000001653147882" />
+      <entry key="S10" value="1.0032525281707176" />
+      <entry key="S30" value="2.015144053132055" />
+      <entry key="S60" value="5.685052564552084" />
+      <entry key="M2" value="12.565387440607193" />
+      <entry key="M5" value="27.574452049990807" />
+      <entry key="M10" value="42.31031889679306" />
+      <entry key="M15" value="50.64114052961553" />
+      <entry key="M30" value="62.1510698110414" />
+      <entry key="H1" value="70.91233478966305" />
+      <entry key="H2" value="92.39389884181553" />
+      <entry key="H4" value="163.9729180165901" />
+      <entry key="D1" value="609.665557741424" />
+      <entry key="W1" value="862.4068444647878" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.7641906929461784E-179" />
-      <entry key="S5" value="5.919394977402463E-72" />
-      <entry key="S10" value="4.4814209250375E-36" />
-      <entry key="S30" value="4.592687699211815E-12" />
-      <entry key="S60" value="5.1521972889295305E-6" />
-      <entry key="M2" value="0.006132209203575402" />
-      <entry key="M5" value="0.5154971602603827" />
-      <entry key="M10" value="2.4452575986967124" />
-      <entry key="M15" value="4.3272355831691875" />
-      <entry key="M30" value="9.505320096890479" />
-      <entry key="H1" value="18.66788553608324" />
-      <entry key="H2" value="31.830649722835982" />
-      <entry key="H4" value="49.77750024280665" />
-      <entry key="D1" value="102.31459676876716" />
-      <entry key="W1" value="122.91447459235128" />
+      <entry key="MS100" value="1.6467716011114914E-5" />
+      <entry key="MS500" value="0.1104909413829589" />
+      <entry key="S2" value="0.5765429533394963" />
+      <entry key="S5" value="0.8022923799838009" />
+      <entry key="S10" value="0.8957077536696678" />
+      <entry key="S30" value="0.9640489406972448" />
+      <entry key="S60" value="1.002596671449461" />
+      <entry key="M2" value="1.3245160804853848" />
+      <entry key="M5" value="2.854068359666376" />
+      <entry key="M10" value="4.326777721445219" />
+      <entry key="M15" value="5.0469850305185595" />
+      <entry key="M30" value="5.927915675827378" />
+      <entry key="H1" value="6.6940311098915215" />
+      <entry key="H2" value="10.452116512900437" />
+      <entry key="H4" value="23.918854263699348" />
+      <entry key="D1" value="92.57077210439068" />
+      <entry key="W1" value="126.81761226095975" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.006389859832482663" />
-      <entry key="MS500" value="0.3640120650978958" />
-      <entry key="S2" value="0.8386344547400925" />
-      <entry key="S5" value="1.2324770233134672" />
-      <entry key="S10" value="1.523960552859068" />
-      <entry key="S30" value="1.8140125501443836" />
-      <entry key="S60" value="1.9160998811309615" />
-      <entry key="M2" value="2.3662849216521535" />
-      <entry key="M5" value="6.877939101020005" />
-      <entry key="M10" value="16.6745460451013" />
-      <entry key="M15" value="25.431131570554815" />
-      <entry key="M30" value="53.42359650664899" />
-      <entry key="H1" value="108.97993616171767" />
-      <entry key="H2" value="187.83359316671402" />
-      <entry key="H4" value="305.05600544981263" />
-      <entry key="D1" value="737.1498613453599" />
-      <entry key="W1" value="926.6091970311691" />
+      <entry key="MS100" value="0.0025241266270404046" />
+      <entry key="MS500" value="0.30771452495742285" />
+      <entry key="S2" value="1.0128918286056363" />
+      <entry key="S5" value="1.4807767934286304" />
+      <entry key="S10" value="1.7155532548312824" />
+      <entry key="S30" value="2.9085474975727346" />
+      <entry key="S60" value="6.6443001511456785" />
+      <entry key="M2" value="13.855706538651155" />
+      <entry key="M5" value="30.396249054503997" />
+      <entry key="M10" value="46.611606993221514" />
+      <entry key="M15" value="55.66789566016562" />
+      <entry key="M30" value="68.06679672557263" />
+      <entry key="H1" value="77.59937902358556" />
+      <entry key="H2" value="102.84040865880547" />
+      <entry key="H4" value="187.8848882291577" />
+      <entry key="D1" value="702.2311555223463" />
+      <entry key="W1" value="989.2234084609839" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -321,7 +323,8 @@
     <MESSAGE value="comit before reworking auth" />
     <MESSAGE value="Login working" />
     <MESSAGE value="Working reader in order service" />
-    <option name="LAST_COMMIT_MESSAGE" value="Working reader in order service" />
+    <MESSAGE value="Merge branch 'OrderService' of https://github.com/TheGrayDane/GeorgiaTechLibrary into OrderService&#10;# Please enter a commit message to explain why this merge is necessary,&#10;# especially if it merges an updated upstream into a topic branch.&#10;#&#10;# Lines starting with '#' will be ignored, and an empty message aborts&#10;# the commit." />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'OrderService' of https://github.com/TheGrayDane/GeorgiaTechLibrary into OrderService&#10;# Please enter a commit message to explain why this merge is necessary,&#10;# especially if it merges an updated upstream into a topic branch.&#10;#&#10;# Lines starting with '#' will be ignored, and an empty message aborts&#10;# the commit." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

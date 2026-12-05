@@ -17,6 +17,9 @@
                   <Item>
                     <option name="path" value="file://$PROJECT_DIR$/../OrderServicd/appsettings.json" />
                   </Item>
+                  <Item>
+                    <option name="path" value="file://$PROJECT_DIR$/../OrderService/appsettings.json" />
+                  </Item>
                 </list>
               </option>
             </SchemaInfo>
