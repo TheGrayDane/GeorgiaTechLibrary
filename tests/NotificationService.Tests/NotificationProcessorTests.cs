@@ -8,6 +8,7 @@ using Npgsql;
 
 namespace NotificationService.Tests;
 
+[Collection(NotificationDatabaseCollection.Name)]
 public sealed class NotificationProcessorTests
 {
     private static NotificationProcessor CreateProcessor(

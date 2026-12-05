@@ -1,4 +1,3 @@
-
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 
@@ -11,22 +10,23 @@ public sealed class RabbitMqConnectionService : BackgroundService
 
     private volatile IConnection? _connection;
 
-    public bool IsConnected => _connection?.IsOpen == true;
+    public bool IsConnected =>
+        _connection?.IsOpen == true;
 
     public async Task<IChannel> CreateChannelAsync(
-    CancellationToken cancellationToken = default)
-{
-    var connection = _connection;
-
-    if (connection is null || !connection.IsOpen)
+        CancellationToken cancellationToken = default)
     {
-        throw new InvalidOperationException(
-            "RabbitMQ connection is not available.");
-    }
+        var connection = _connection;
 
-    return await connection.CreateChannelAsync(
-        cancellationToken: cancellationToken);
-}
+        if (connection is null || !connection.IsOpen)
+        {
+            throw new InvalidOperationException(
+                "RabbitMQ connection is not available.");
+        }
+
+        return await connection.CreateChannelAsync(
+            cancellationToken: cancellationToken);
+    }
 
     public RabbitMqConnectionService(
         IOptions<RabbitMqOptions> options,
@@ -48,7 +48,10 @@ public sealed class RabbitMqConnectionService : BackgroundService
             VirtualHost = _options.VirtualHost,
 
             AutomaticRecoveryEnabled = true,
-            TopologyRecoveryEnabled = true,
+
+            // The consumer manages topology and subscriptions.
+            TopologyRecoveryEnabled = false,
+
             NetworkRecoveryInterval = TimeSpan.FromSeconds(5),
             RequestedConnectionTimeout = TimeSpan.FromSeconds(5),
             RequestedHeartbeat = TimeSpan.FromSeconds(10)

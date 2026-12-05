@@ -1,10 +1,11 @@
-using NotificationService.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using NotificationService.Data;
 using NotificationService.Extensions;
 using NotificationService.Middleware;
 using NotificationService.Services;
+using NotificationService.Messaging;
+using NotificationService.Messaging.Consumers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,10 +37,15 @@ builder.Services.AddHealthChecks()
     .AddCheck<RabbitMqHealthCheck>(
         name: "rabbitmq",
         tags: new[] { "ready" },
+        timeout: TimeSpan.FromSeconds(5))
+    .AddCheck<NotificationConsumerHealthCheck>(
+        name: "notificationconsumer",
+        tags: new[] { "ready" },
         timeout: TimeSpan.FromSeconds(5));
 
 // Register controllers
 builder.Services.AddControllers();
+
 // Register RabbitMQ configuration
 builder.Services.AddOptions<RabbitMqOptions>()
     .Bind(builder.Configuration.GetSection(
@@ -56,7 +62,7 @@ builder.Services.AddOptions<RabbitMqOptions>()
     .Validate(options =>
         !string.IsNullOrWhiteSpace(options.Password),
         "RabbitMQ Password is required.")
-   .ValidateOnStart();
+    .ValidateOnStart();
 
 // Register RabbitMQ connection management
 builder.Services.AddSingleton<RabbitMqConnectionService>();
@@ -67,6 +73,55 @@ builder.Services.AddHostedService<RabbitMqConnectionService>(
 
 // Register notification processing
 builder.Services.AddScoped<NotificationProcessor>();
+
+// Register notification consumer configuration
+builder.Services.AddOptions<NotificationConsumerOptions>()
+    .Bind(builder.Configuration.GetSection(
+        NotificationConsumerOptions.SectionName))
+    .Validate(options =>
+        !string.IsNullOrWhiteSpace(options.ExchangeName),
+        "Consumer ExchangeName is required.")
+    .Validate(options =>
+        !string.IsNullOrWhiteSpace(options.QueueName),
+        "Consumer QueueName is required.")
+    .Validate(options =>
+        !string.IsNullOrWhiteSpace(options.RoutingKey),
+        "Consumer RoutingKey is required.")
+    .Validate(options =>
+        !string.IsNullOrWhiteSpace(options.DeadLetterExchangeName),
+        "DeadLetterExchangeName is required.")
+    .Validate(options =>
+        !string.IsNullOrWhiteSpace(options.DeadLetterQueueName),
+        "DeadLetterQueueName is required.")
+    .Validate(options =>
+        !string.IsNullOrWhiteSpace(options.DeadLetterRoutingKey),
+        "DeadLetterRoutingKey is required.")
+    .Validate(options =>
+        options.ExchangeName != options.DeadLetterExchangeName,
+        "Main and dead letter exchanges must be different.")
+    .Validate(options =>
+        options.QueueName != options.DeadLetterQueueName,
+        "Main and dead letter queues must be different.")
+    .Validate(options =>
+        options.PrefetchCount > 0,
+        "PrefetchCount must be greater than zero.")
+    .Validate(options =>
+        options.MaxProcessingAttempts is >= 1 and <= 10,
+        "MaxProcessingAttempts must be between 1 and 10.")
+    .Validate(options =>
+        options.RetryDelaySeconds is >= 1 and <= 60,
+        "RetryDelaySeconds must be between 1 and 60.")
+    .ValidateOnStart();
+
+// Register RabbitMQ topology
+builder.Services.AddSingleton<RabbitMqTopology>();
+
+// Register notification consumer as a shared instance
+builder.Services.AddSingleton<NotificationConsumer>();
+
+builder.Services.AddHostedService<NotificationConsumer>(
+    services => services
+        .GetRequiredService<NotificationConsumer>());
 
 var app = builder.Build();
 

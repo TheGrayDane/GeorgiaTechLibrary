@@ -1,12 +1,12 @@
-
 using Microsoft.EntityFrameworkCore;
 
 namespace NotificationService.Tests;
 
+[Collection(NotificationDatabaseCollection.Name)]
 public sealed class DatabaseTests
 {
     [Fact]
-    public async Task TestDatabase_CanApplyMigrationsAndConnect()
+    public async Task TestDatabase_IsMigratedAndAccessible()
     {
         await using var dbContext =
             TestDatabase.CreateContext();
@@ -14,8 +14,6 @@ public sealed class DatabaseTests
         Assert.Equal(
             "NotificationTestDb",
             dbContext.Database.GetDbConnection().Database);
-
-        await dbContext.Database.MigrateAsync();
 
         Assert.True(
             await dbContext.Database.CanConnectAsync());
