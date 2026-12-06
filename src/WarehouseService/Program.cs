@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using WarehouseService.Data;
+using WarehouseService.Services;
 using WarehouseService.Validation;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +18,10 @@ builder.Services.AddDbContext<WarehouseDbContext>(options =>
         builder.Configuration.GetConnectionString("WarehouseDb")));
 
 var app = builder.Build();
+
+// Register the reservation service with a scoped lifetime
+// to isolate database operations between processing scopes.
+builder.Services.AddScoped<StockReservationService>();
 
 // Register the stateless validator for reuse across the application.
 builder.Services.AddSingleton<OrderMessageValidator>();
