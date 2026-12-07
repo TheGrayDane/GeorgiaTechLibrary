@@ -1,4 +1,5 @@
 using System.Text;
+using GeorgiaTechLibrary.DTO;
 using GeorgiaTechLibrary.Models;
 using Newtonsoft.Json;
 using RabbitMQ.Client;
@@ -8,9 +9,9 @@ namespace GeorgiaTechLibrary.Workers;
 public class OrderWorker
 {
     private readonly string _queueName = "OrderQueue";
-    public async Task<string> HandleShoppingCart(ShoppingCart shoppingCart)
+    public async Task<string> HandleShoppingCart(OrderDTO order)
     {
-        var message = JsonConvert.SerializeObject(shoppingCart);
+        var message = JsonConvert.SerializeObject(order);
         var factory = new ConnectionFactory
             { HostName = "localhost", Port = 5672, UserName = "AdminGeorgia", Password = "SolenSkinner" };
         await using var connection = await factory.CreateConnectionAsync();

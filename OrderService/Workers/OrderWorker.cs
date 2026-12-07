@@ -1,10 +1,10 @@
-using OrderServicd.Models;
+using OrderService.DTO;
 
 namespace OrderService.Workers;
 
 public class OrderWorker
 {
-    public async Task HandleInCommingOrders(OrderMessage orderMessage)
+    public async Task HandleInCommingOrders(OrderDTO orderDto)
     {
         
     }

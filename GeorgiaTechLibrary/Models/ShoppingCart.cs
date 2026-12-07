@@ -46,9 +46,6 @@ public class OrderLine
     [JsonProperty("quantity")]
     public int Quantity {get; set;}
 
-    [JsonProperty("reserved")]
-    public int Reserved {get; set;}
-
     [JsonProperty("price")]
     public decimal Price {get; set;}
 

@@ -2,6 +2,8 @@ using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
+using OrderService.DTO;
 using RabbitMQ.Client;
 
 namespace OrderService.Workers;
@@ -143,7 +145,16 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : Back
         try
         {
             // Here we handle the messages
-            Console.WriteLine($"this was the bodt -> {body}");
+            Console.WriteLine($"this was the message -> {body}");
+
+            var order = JsonConvert.DeserializeObject<OrderDTO>(body);
+            var worker = new OrderWorker();
+            switch (order.Envelope.Header.MessageType)
+            {
+                case "":
+                    break;
+            }
+            worker.HandleInCommingOrders(order);
             
             await AckAsync(channel, channelLock, msg.DeliveryTag, ack: true);
         }
@@ -156,7 +167,7 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : Back
             }
             catch
             {
-                /* Something went wrong, RabbitMq will requeue the message, we need to have logging here*/
+                /* Something went wrong, RabbitMQ will requeue the message, we need to have logging here*/
             }
         }
         finally

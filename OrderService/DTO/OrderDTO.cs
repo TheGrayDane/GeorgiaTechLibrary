@@ -1,8 +1,8 @@
 using Newtonsoft.Json;
 
-namespace OrderServicd.Models;
+namespace OrderService.DTO;
 
-public class OrderMessage
+public class OrderDTO
 {
     [JsonProperty("messageId")]
     public string MessageId;
@@ -42,8 +42,8 @@ public class Header
 
 public class Body
 {
-    [JsonProperty("ordreid")]
-    public string Ordreid;
+    [JsonProperty("orderid")]
+    public string Orderid;
 
     [JsonProperty("status")]
     public int Status;
