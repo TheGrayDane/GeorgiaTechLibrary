@@ -19,19 +19,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Controllers/ProfileController.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/DTO/OrderDTO.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Controllers/AuthController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/AuthController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/BookController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/BookController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/CartController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/CartController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Models/Customer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Models/Customer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Models/OrderMessage.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/DTO/OrderDTO.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Models/ShoppingCart.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Models/ShoppingCart.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Workers/OrderWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Workers/OrderWorker.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderService/Models/OrderMessage.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderService/Workers/OrderWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Workers/OrderWorker.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,63 +72,67 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d27d79aa83f5093b48425fcbed69038d64aa2335d5e86f2b821457d9f61d/OpenApiEndpointRouteBuilderExtensions.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="NamedScopeManager">
+    <scope name="Main" pattern="file:GeorgiaTechLibrary//*" />
+    <scope name="OrderService" pattern="file:OrderService//*" />
+  </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000023943" />
-      <entry key="S2" value="1.002550643547229" />
-      <entry key="S5" value="1.1780258229973968" />
-      <entry key="S10" value="1.8135791697349268" />
-      <entry key="S30" value="3.988105742119468" />
-      <entry key="S60" value="6.04754834781756" />
-      <entry key="M2" value="10.026867907182607" />
-      <entry key="M5" value="19.771611286919676" />
-      <entry key="M10" value="32.213742696349165" />
-      <entry key="M15" value="44.08314541230579" />
-      <entry key="M30" value="80.85193261725813" />
-      <entry key="H1" value="149.88601256112213" />
-      <entry key="H2" value="256.99864437648716" />
-      <entry key="H4" value="400.44876418540775" />
-      <entry key="D1" value="978.3903196872848" />
-      <entry key="W1" value="1317.4715388055113" />
+      <entry key="MS100" value="1.0148862329061794" />
+      <entry key="MS500" value="1.615277481254092" />
+      <entry key="S2" value="3.3735259276311367" />
+      <entry key="S5" value="5.067146879544018" />
+      <entry key="S10" value="6.20076483439917" />
+      <entry key="S30" value="7.29938881204198" />
+      <entry key="S60" value="7.634849868857921" />
+      <entry key="M2" value="7.813519473347023" />
+      <entry key="M5" value="7.933796758768049" />
+      <entry key="M10" value="8.662680292770705" />
+      <entry key="M15" value="11.40946259531019" />
+      <entry key="M30" value="30.555904543156604" />
+      <entry key="H1" value="87.1832440723639" />
+      <entry key="H2" value="194.80003256815223" />
+      <entry key="H4" value="349.4064218160205" />
+      <entry key="D1" value="960.7226371226641" />
+      <entry key="W1" value="1320.4774980019445" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.6432621181536596E-79" />
-      <entry key="MS500" value="1.9475002668998202E-16" />
-      <entry key="S2" value="1.5652637490657512E-4" />
-      <entry key="S5" value="0.04431707166332583" />
-      <entry key="S10" value="0.3124611754622924" />
-      <entry key="S30" value="1.3237755913951377" />
-      <entry key="S60" value="2.09125069496325" />
-      <entry key="M2" value="3.1415152235905124" />
-      <entry key="M5" value="5.508926099597768" />
-      <entry key="M10" value="9.544548935542313" />
-      <entry key="M15" value="15.134911339422215" />
-      <entry key="M30" value="35.057144860824806" />
-      <entry key="H1" value="66.23742558666021" />
-      <entry key="H2" value="100.78294591670488" />
-      <entry key="H4" value="135.59248550321877" />
-      <entry key="D1" value="236.4970250427154" />
-      <entry key="W1" value="286.31427269202806" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.3791252042401348E-201" />
+      <entry key="S10" value="5.512040273516861E-101" />
+      <entry key="S30" value="7.4242594820543354E-34" />
+      <entry key="S60" value="4.952511411833007E-17" />
+      <entry key="M2" value="1.5287936210551645E-8" />
+      <entry key="M5" value="0.002605858465874713" />
+      <entry key="M10" value="0.20758565925071895" />
+      <entry key="M15" value="1.1792553095199911" />
+      <entry key="M30" value="9.78566902434902" />
+      <entry key="H1" value="34.995357494403954" />
+      <entry key="H2" value="73.25555173530749" />
+      <entry key="H4" value="115.60120714908899" />
+      <entry key="D1" value="230.29268321179254" />
+      <entry key="W1" value="285.22897081256383" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.6366249444714795E-46" />
-      <entry key="MS500" value="7.683258423560492E-10" />
-      <entry key="S2" value="0.007884497484878936" />
-      <entry key="S5" value="0.3353045153374912" />
-      <entry key="S10" value="1.4380403803710076" />
-      <entry key="S30" value="4.949839400360074" />
-      <entry key="S60" value="7.921359719511045" />
-      <entry key="M2" value="13.035338187721369" />
-      <entry key="M5" value="25.196414990244175" />
-      <entry key="M10" value="41.68998049587069" />
-      <entry key="M15" value="59.15341022697761" />
-      <entry key="M30" value="115.84507921024121" />
-      <entry key="H1" value="216.06520663925605" />
-      <entry key="H2" value="357.73652640227544" />
-      <entry key="H4" value="536.0098196479554" />
-      <entry key="D1" value="1214.8767942065174" />
-      <entry key="W1" value="1603.7838828819117" />
+      <entry key="MS100" value="0.9799216079309335" />
+      <entry key="MS500" value="1.600458613332428" />
+      <entry key="S2" value="3.3629533326698318" />
+      <entry key="S5" value="5.059077563629458" />
+      <entry key="S10" value="6.19514028403572" />
+      <entry key="S30" value="7.296949266036474" />
+      <entry key="S60" value="7.6335401019055595" />
+      <entry key="M2" value="7.8128403329655" />
+      <entry key="M5" value="7.936085095488847" />
+      <entry key="M10" value="8.868640346993114" />
+      <entry key="M15" value="12.583587395340443" />
+      <entry key="M30" value="40.32366256027758" />
+      <entry key="H1" value="122.14781253127033" />
+      <entry key="H2" value="268.0228172204561" />
+      <entry key="H4" value="464.9808269882257" />
+      <entry key="D1" value="1191.0050456182269" />
+      <entry key="W1" value="1605.7045473696644" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -150,33 +144,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Launch Settings Profile.GeorgiaTechLibrary: http.executor&quot;: &quot;Debug&quot;,
-    &quot;.NET Project.OrderServicd.executor&quot;: &quot;Debug&quot;,
-    &quot;Docker.Dockerfile.executor&quot;: &quot;Debug&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;OrderService&quot;,
-    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Launch Settings Profile.GeorgiaTechLibrary: http.executor": "Debug",
+    ".NET Project.OrderServicd.executor": "Debug",
+    "Docker.Dockerfile.executor": "Debug",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "OrderService",
+    "git.auto.fetch.suggestion.counter": "1",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.lookFeel"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;postgresql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected=".NET Launch Settings Profile.GeorgiaTechLibrary: http">
     <configuration name="OrderServicd" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -334,7 +328,8 @@
     <MESSAGE value="removed file wrongfull created" />
     <MESSAGE value="Added OrderMessage.cs to gateway" />
     <MESSAGE value="Receives shopping cart and sends it to Orderservice" />
-    <option name="LAST_COMMIT_MESSAGE" value="Receives shopping cart and sends it to Orderservice" />
+    <MESSAGE value="working on to much" />
+    <option name="LAST_COMMIT_MESSAGE" value="working on to much" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

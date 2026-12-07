@@ -25,7 +25,6 @@ public class AuthController(IConfiguration configuration, JwtSettings settings) 
             Subject = new ClaimsIdentity(
             [
                 new Claim(JwtRegisteredClaimNames.Sub, foundUser.CustomerId.ToString()),
-                new Claim("id", foundUser.CustomerId.ToString()),
                 new Claim("name", foundUser.Email)
             ]),
             Issuer = settings.Issuer,
