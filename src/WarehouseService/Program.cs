@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using WarehouseService.Data;
 using WarehouseService.Services;
 using WarehouseService.Validation;
+using WarehouseService.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,18 +14,24 @@ builder.Services.AddOpenApi();
 
 // Register the Warehouse database context in the dependency
 // injection container and configure PostgreSQL as the provider.
+
 builder.Services.AddDbContext<WarehouseDbContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("WarehouseDb")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("WarehouseDb")));
 
-var app = builder.Build();
+// Bind external configuration to strongly typed RabbitMQ options.
+builder.Services.Configure<RabbitMqOptions>(builder.Configuration.GetSection("RabbitMQ"));
 
-// Register the reservation service with a scoped lifetime
-// to isolate database operations between processing scopes.
+// Register the reservation service with a scoped lifetime.
 builder.Services.AddScoped<StockReservationService>();
 
 // Register the stateless validator for reuse across the application.
 builder.Services.AddSingleton<OrderMessageValidator>();
+
+// Start the RabbitMQ consumer with the application.
+builder.Services.AddHostedService<OrderMessageConsumer>();
+
+var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

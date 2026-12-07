@@ -1,0 +1,16 @@
+﻿namespace WarehouseService.Messaging;
+
+public class RabbitMqOptions
+{
+    // Define the connection settings for the RabbitMQ broker.
+    public string HostName { get; set; } = string.Empty;
+    public int Port { get; set; } = 5672;
+    public string UserName { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+    public string VirtualHost { get; set; } = "/";
+
+    // Keep messaging topology configurable across environments.
+    public string ExchangeName { get; set; } = string.Empty;
+    public string QueueName { get; set; } = string.Empty;
+    public string RoutingKey { get; set; } = string.Empty;
+}
