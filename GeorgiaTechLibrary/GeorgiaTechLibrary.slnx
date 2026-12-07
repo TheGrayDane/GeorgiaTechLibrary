@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../BookScript/BookScript.csproj" />
   <Project Path="GeorgiaTechLibrary.csproj" />
   <Project Path="OrderService/OrderService.csproj" />
 </Solution>
