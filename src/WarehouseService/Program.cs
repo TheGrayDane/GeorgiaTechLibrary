@@ -26,9 +26,13 @@ builder.Services.AddScoped<StockReservationService>();
 
 // Register the stateless validator for reuse across the application.
 builder.Services.AddSingleton<OrderMessageValidator>();
+builder.Services.AddSingleton<ReservationResultMapper>();
+builder.Services.AddSingleton<ReservationResultPublisher>();
 
 // Start the RabbitMQ consumer with the application.
 builder.Services.AddHostedService<OrderMessageConsumer>();
+
+
 
 var app = builder.Build();
 

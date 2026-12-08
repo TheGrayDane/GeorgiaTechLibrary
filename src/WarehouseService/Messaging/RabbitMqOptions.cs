@@ -13,4 +13,10 @@ public class RabbitMqOptions
     public string ExchangeName { get; set; } = string.Empty;
     public string QueueName { get; set; } = string.Empty;
     public string RoutingKey { get; set; } = string.Empty;
+
+    // Routing key used when publishing completed reservation results.
+    public string ResultRoutingKey { get; set; } = string.Empty;
+
+    // Stable identity of the Warehouse Service.
+    public Guid SenderId { get; set; }
 }

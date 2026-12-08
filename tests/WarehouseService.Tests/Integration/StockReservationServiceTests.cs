@@ -223,6 +223,7 @@ public class StockReservationServiceTests : IClassFixture<WarehouseDatabaseFixtu
                     MessageType = "Order",
                     Version = "1.0"
                 },
+
                 Body = new OrderBodyDto
                 {
                     OrderId = Guid.NewGuid(),
@@ -232,6 +233,17 @@ public class StockReservationServiceTests : IClassFixture<WarehouseDatabaseFixtu
                     ReservedTotal = 0,
                     TotalAmount = quantity * 100m,
                     TotalDiscount = 0,
+
+                    Customer = new CustomerDto
+                    {
+                        CustomerId = Guid.NewGuid()
+                    },
+
+                    Shipment = new ShipmentDto
+                    {
+                        Provider = Guid.NewGuid()
+                    },
+
                     OrderLines = new List<OrderLineDto>
                 {
                     new OrderLineDto

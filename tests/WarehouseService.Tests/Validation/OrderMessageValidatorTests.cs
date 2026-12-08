@@ -510,5 +510,36 @@ public class OrderMessageValidatorTests
             errors);
     }
 
+    [Fact]
+    public void Validate_NullCustomer_ReturnsValidationError()
+    {
+        // Arrange
+        OrderMessageDto message = CreateValidOrderMessage();
+
+        message.Envelope.Body.Customer = null!;
+
+        // Act
+        List<string> errors = _validator.Validate(message);
+
+        // Assert
+        Assert.Contains("Customer is required.", errors);
+    }
+
+    [Fact]
+    public void Validate_NullShipment_ReturnsValidationError()
+    {
+        // Arrange
+        OrderMessageDto message = CreateValidOrderMessage();
+
+        message.Envelope.Body.Shipment = null!;
+
+        // Act
+        List<string> errors = _validator.Validate(message);
+
+        // Assert
+        Assert.Contains("Shipment is required.", errors);
+    }
+
+
 
 }

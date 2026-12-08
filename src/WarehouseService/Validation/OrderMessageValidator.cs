@@ -81,6 +81,17 @@ public class OrderMessageValidator
             return;
         }
 
+        // Ensure that the information required by the result mapper is present.
+        if (body.Customer == null)
+        {
+            errors.Add("Customer is required.");
+        }
+
+        if (body.Shipment == null)
+        {
+            errors.Add("Shipment is required.");
+        }
+
         if (body.OrderId == Guid.Empty)
         {
             errors.Add("OrderId must not be empty.");

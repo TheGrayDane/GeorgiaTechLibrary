@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using WarehouseService.Services;
 using WarehouseService.Models;
 
+
 namespace WarehouseService.Messaging;
 
 public class OrderMessageConsumer : BackgroundService
@@ -18,13 +19,17 @@ public class OrderMessageConsumer : BackgroundService
     private readonly ILogger<OrderMessageConsumer> _logger;
     private readonly OrderMessageValidator _validator;
     private readonly IServiceScopeFactory _scopeFactory;
+    private readonly ReservationResultMapper _mapper;
+    private readonly ReservationResultPublisher _publisher;
 
-    public OrderMessageConsumer(IOptions<RabbitMqOptions> options, ILogger<OrderMessageConsumer> logger, OrderMessageValidator validator, IServiceScopeFactory scopeFactory)
+    public OrderMessageConsumer(IOptions<RabbitMqOptions> options, ILogger<OrderMessageConsumer> logger, OrderMessageValidator validator, IServiceScopeFactory scopeFactory, ReservationResultMapper mapper, ReservationResultPublisher publisher)
     {
         _options = options.Value;
         _logger = logger;
         _validator = validator;
         _scopeFactory = scopeFactory;
+        _mapper = mapper;
+        _publisher = publisher;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -124,18 +129,45 @@ public class OrderMessageConsumer : BackgroundService
 
         _logger.LogInformation("Order message successfully validated. OrderId: {OrderId}", message!.Envelope.Body.OrderId);
 
-        // Create an isolated scope to avoid sharing database contexts between orders.
-        await using AsyncServiceScope scope = _scopeFactory.CreateAsyncScope();
+        try
+        {
+            // Create an isolated scope to avoid sharing database contexts between orders.
+            await using AsyncServiceScope scope = _scopeFactory.CreateAsyncScope();
 
-        // Resolve the reservation service and its scoped dependencies.
-        StockReservationService reservationService = scope.ServiceProvider.GetRequiredService<StockReservationService>();
+            // Resolve the reservation service and its scoped dependencies.
+            StockReservationService reservationService = scope.ServiceProvider.GetRequiredService<StockReservationService>();
 
-        // Reserve stock and persist the result in a database transaction.
-        StockReservation reservation = await reservationService.ReserveStockAsync(message, eventArgs.CancellationToken);
+            // Reserve stock and persist the result in a database transaction.
+            StockReservation reservation = await reservationService.ReserveStockAsync(message, eventArgs.CancellationToken);
 
-        _logger.LogInformation("Stock reservation completed. OrderId: {OrderId}, Status: {Status}", reservation.OrderId, reservation.Status);
+            _logger.LogInformation("Stock reservation completed. OrderId: {OrderId}, Status: {Status}", reservation.OrderId, reservation.Status);
 
-        // Temporary acknowledgement for the database integration test.
+            // Map the persisted reservation into the agreed result message contract.
+            OrderMessageDto resultMessage = _mapper.MapReservationResult(message, reservation, _options.SenderId);
+
+            // Publish the reservation result and wait for broker confirmation.
+            await _publisher.PublishAsync(resultMessage, eventArgs.CancellationToken);
+        }
+        catch (OperationCanceledException) when (eventArgs.CancellationToken.IsCancellationRequested)
+        {
+            // Leave the message unacknowledged during cancellation.
+            return;
+        }
+        catch (Exception exception)
+        {
+            // Log the failure without acknowledging an incomplete operation.
+            _logger.LogError(exception, "Order processing failed. OrderId: {OrderId}", message.Envelope.Body.OrderId);
+
+            // Delay redelivery to avoid an immediate retry loop.
+            await Task.Delay(TimeSpan.FromSeconds(5), eventArgs.CancellationToken);
+
+            // Allow RabbitMQ to redeliver the original order.
+            await channel.BasicNackAsync(eventArgs.DeliveryTag, multiple: false, requeue: true);
+
+            return;
+        }
+
+        // Acknowledge the original order only after successful publication.
         await channel.BasicAckAsync(eventArgs.DeliveryTag, multiple: false);
     }
 
