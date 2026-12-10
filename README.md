@@ -40,7 +40,7 @@ The system is designed around the following components:
 
 | Technology | Purpose |
 |---|---|
-| C# / .NET 10 | Backend development |
+| C# / .NET 11 | Backend development |
 | ASP.NET Core | REST APIs |
 | RabbitMQ | Asynchronous messaging |
 | PostgreSQL | Data persistence |
