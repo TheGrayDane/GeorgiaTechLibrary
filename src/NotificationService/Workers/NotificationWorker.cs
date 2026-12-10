@@ -199,7 +199,7 @@ public sealed class NotificationWorker : BackgroundService
     {
         await channel.ExchangeDeclareAsync(
             exchange: _options.ExchangeName,
-            type: ExchangeType.Direct,
+            type: ExchangeType.Topic,
             durable: true,
             cancellationToken: token);
 

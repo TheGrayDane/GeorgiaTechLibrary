@@ -29,7 +29,8 @@ public class OrderMessageValidatorTests
                         {
                             ProductId = Guid.NewGuid(),
                             SellerId = Guid.NewGuid(),
-                            Quantity = 1
+                            Quantity = 1,
+                            Reserved = 1
                         }
                     }
                 }
@@ -64,19 +65,22 @@ public class OrderMessageValidatorTests
             {
                 ProductId = Guid.NewGuid(),
                 SellerId = sellerA,
-                Quantity = 1
+                Quantity = 1,
+                Reserved = 1
             },
             new()
             {
                 ProductId = Guid.NewGuid(),
                 SellerId = sellerA,
-                Quantity = 2
+                Quantity = 2,
+                Reserved = 2
             },
             new()
             {
                 ProductId = Guid.NewGuid(),
                 SellerId = sellerB,
-                Quantity = 1
+                Quantity = 1,
+                Reserved = 1
             }
         };
 
@@ -85,6 +89,65 @@ public class OrderMessageValidatorTests
         Assert.Equal(2, result.SellerIds.Count);
         Assert.Contains(sellerA, result.SellerIds);
         Assert.Contains(sellerB, result.SellerIds);
+    }
+
+    [Fact]
+    public void PartialReservation_ReturnsOnlyRelevantSellers()
+    {
+        var message = CreateMessage();
+        var sellerA = Guid.NewGuid();
+        var sellerB = Guid.NewGuid();
+
+        message.Envelope!.Body!.OrderLines = new List<OrderLineDto>
+        {
+            new()
+            {
+                ProductId = Guid.NewGuid(),
+                SellerId = sellerA,
+                Quantity = 3,
+                Reserved = 1
+            },
+            new()
+            {
+                ProductId = Guid.NewGuid(),
+                SellerId = sellerB,
+                Quantity = 2,
+                Reserved = 0
+            },
+            new()
+            {
+                ProductId = Guid.NewGuid(),
+                SellerId = Guid.Empty,
+                Quantity = 1,
+                Reserved = 0
+            }
+        };
+
+        var result = OrderMessageValidator.Validate(message);
+
+        Assert.Equal(sellerA, Assert.Single(result.SellerIds));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void InvalidReservedQuantity_IsRejected(int reserved)
+    {
+        var message = CreateMessage();
+        message.Envelope!.Body!.OrderLines[0].Reserved = reserved;
+
+        Assert.Throws<ArgumentException>(
+            () => OrderMessageValidator.Validate(message));
+    }
+
+    [Fact]
+    public void NoReservedItems_IsRejected()
+    {
+        var message = CreateMessage();
+        message.Envelope!.Body!.OrderLines[0].Reserved = 0;
+
+        Assert.Throws<ArgumentException>(
+            () => OrderMessageValidator.Validate(message));
     }
 
     [Theory]

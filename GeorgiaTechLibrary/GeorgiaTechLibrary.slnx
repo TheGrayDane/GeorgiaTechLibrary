@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="../src/NotificationService/NotificationService.csproj" />
+  <Project Path="../tests/NotificationService.Tests/NotificationService.Tests.csproj" />
   <Project Path="GeorgiaTechLibrary.csproj" />
 </Solution>

@@ -31,14 +31,14 @@ public class OrderMessageDtoTests
             },
             body = new
             {
-                ordreid = OrderId,
+                orderid = OrderId,
                 status = 3,
                 orderlinecount = 1,
                 quantitytotal = 1,
                 reservedtotal = 1,
                 totalamount = 100,
                 totaldiscount = 0,
-                ordrelines = new[]
+                orderlines = new[]
                 {
                     new
                     {

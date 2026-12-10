@@ -7,10 +7,10 @@ public sealed class NotificationConsumerOptions
     public bool Enabled { get; set; } = false;
 
     public string ExchangeName { get; set; } =
-        "notification.dev.events";
+        "sandbox.marketplace";
 
     public string QueueName { get; set; } =
-        "notification.dev.orders";
+        "sandbox.notification.orders";
 
     public string RoutingKey { get; set; } =
         "order.approved";

@@ -87,18 +87,25 @@ public static class OrderMessageValidator
             if (line.ProductId == Guid.Empty)
                 throw new ArgumentException("Invalid ProductId.");
 
-            if (line.SellerId == Guid.Empty)
-                throw new ArgumentException("Invalid SellerId.");
-
             if (line.Quantity <= 0)
                 throw new ArgumentException("Invalid item quantity.");
+
+            if (line.Reserved < 0 || line.Reserved > line.Quantity)
+                throw new ArgumentException("Invalid reserved quantity.");
+
+            if (line.Reserved > 0 && line.SellerId == Guid.Empty)
+                throw new ArgumentException("Invalid SellerId.");
         }
 
         var sellerIds = body.OrderLines
+            .Where(line => line.Reserved > 0)
             .Select(line => line.SellerId)
             .Distinct()
             .OrderBy(id => id)
             .ToArray();
+
+        if (sellerIds.Length == 0)
+            throw new ArgumentException("No reserved items in approved order.");
 
         return new ApprovedOrder(
             message.MessageId,

@@ -4,9 +4,9 @@ namespace NotificationService.DTOs;
 
 public class OrderBodyDto
 {
-    [JsonPropertyName("ordreid")]
+    [JsonPropertyName("orderid")]
     public Guid OrderId { get; set; }
 
-    [JsonPropertyName("ordrelines")]
+    [JsonPropertyName("orderlines")]
     public List<OrderLineDto> OrderLines { get; set; } = new();
 }

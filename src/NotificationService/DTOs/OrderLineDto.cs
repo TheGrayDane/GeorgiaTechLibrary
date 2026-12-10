@@ -12,4 +12,7 @@ public class OrderLineDto
 
     [JsonPropertyName("quantity")]
     public int Quantity { get; set; }
+
+    [JsonPropertyName("reserved")]
+    public int Reserved { get; set; }
 }
