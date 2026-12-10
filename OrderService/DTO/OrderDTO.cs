@@ -69,8 +69,8 @@ public class Body
     [JsonProperty("shipment")]
     public Shipment Shipment { get; set; }
 
-    [JsonProperty("ordrelines")]
-    public List<Ordreline> Ordrelines { get; set; }
+    [JsonProperty("orderlines")]
+    public List<Orderline> Ordrelines { get; set; }
 }
 
 public class Customer : AddressModel
@@ -81,7 +81,7 @@ public class Customer : AddressModel
 }
 
 
-public class Ordreline
+public class Orderline
 {
     [JsonProperty("linenumber")]
     public int Linenumber { get; set; }
