@@ -134,3 +134,11 @@ GRANT ALL PRIVILEGES ON book_cat_ref TO book_admin;
 -- Optional: prevents other users from connecting to the database
 REVOKE CONNECT ON DATABASE books FROM PUBLIC;
 GRANT CONNECT ON DATABASE books TO book_admin;
+
+CREATE ROLE order_admin WITH LOGIN PASSWORD 'OrderSolenSkinner';
+CREATE DATABASE orders OWNER order_admin ENCODING 'UTF8' TEMPLATE template0 CONNECTION LIMIT = -1;
+
+-- Optional: prevents other users from connecting to the database
+REVOKE CONNECT ON DATABASE orders FROM PUBLIC;
+GRANT CONNECT ON DATABASE orders TO order_admin;
+
