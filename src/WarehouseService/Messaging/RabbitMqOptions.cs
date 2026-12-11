@@ -19,4 +19,11 @@ public class RabbitMqOptions
 
     // Stable identity of the Warehouse Service.
     public Guid SenderId { get; set; }
+
+    // Configure the number of consumers processing orders concurrently.
+    public int WorkerCount { get; set; } = 4;
+
+    // Limit the number of unacknowledged messages per consumer.
+    public ushort PrefetchCount { get; set; } = 1;
+
 }

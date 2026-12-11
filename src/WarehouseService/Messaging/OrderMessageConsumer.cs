@@ -44,21 +44,62 @@ public class OrderMessageConsumer : BackgroundService
             VirtualHost = _options.VirtualHost
         };
 
-        // Reuse the connection instead of creating one for every message.
+        // Share a single connection across all consumer workers.
         await using IConnection connection = await factory.CreateConnectionAsync(stoppingToken);
-
-        // Create a logical communication channel within the connection.
-        await using IChannel channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken);
 
         _logger.LogInformation("Warehouse Service connected to RabbitMQ.");
 
+        // Initialize the shared topology before starting any workers.
+        await using (IChannel channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken))
+        {
+            await InitializeTopologyAsync(channel, stoppingToken);
+        }
+
+        // Link worker cancellation to the application lifecycle.
+        using CancellationTokenSource workerCancellation = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
+
+        // Keep track of all running worker tasks.
+        List<Task> workerTasks = new List<Task>();
+
+        // Start the configured number of supervised workers.
+        for (int workerId = 1; workerId <= _options.WorkerCount; workerId++)
+        {
+            Task workerTask = RunSupervisedWorkerAsync(connection, workerId, workerCancellation);
+
+            workerTasks.Add(workerTask);
+        }
+
+        _logger.LogInformation("Warehouse Service starting {WorkerCount} workers.", _options.WorkerCount);
+
+        // Wait for all workers to complete before disposing the shared connection.
+        await Task.WhenAll(workerTasks);
+
+        // Start the configured number of independent workers.
+        for (int workerId = 1; workerId <= _options.WorkerCount; workerId++)
+        {
+            Task workerTask = RunWorkerAsync(connection, workerId, stoppingToken);
+
+            workerTasks.Add(workerTask);
+        }
+
+        _logger.LogInformation("Warehouse Service starting {WorkerCount} workers.", _options.WorkerCount);
+
+        // Keep the background service alive while the workers are running.
+        await Task.WhenAll(workerTasks);
+
+        // Fail fast if the worker configuration is invalid.
+        ValidateWorkerConfiguration();
+    }
+
+    private async Task InitializeTopologyAsync(IChannel channel, CancellationToken cancellationToken)
+    {
         // Ensure the exchange exists when the service starts.
         await channel.ExchangeDeclareAsync(
             exchange: _options.ExchangeName,
             type: ExchangeType.Topic,
             durable: true,
             autoDelete: false,
-            cancellationToken: stoppingToken);
+            cancellationToken: cancellationToken);
 
         // Ensure the queue survives broker restarts.
         await channel.QueueDeclareAsync(
@@ -66,32 +107,67 @@ public class OrderMessageConsumer : BackgroundService
             durable: true,
             exclusive: false,
             autoDelete: false,
-            cancellationToken: stoppingToken);
+            cancellationToken: cancellationToken);
 
-        // Route relevant order messages to the Warehouse queue.
+        // Route relevant order messages to the shared Warehouse queue.
         await channel.QueueBindAsync(
             queue: _options.QueueName,
             exchange: _options.ExchangeName,
             routingKey: _options.RoutingKey,
-            cancellationToken: stoppingToken);
+            cancellationToken: cancellationToken);
 
         _logger.LogInformation("Warehouse messaging topology initialized.");
+    }
 
-        // Receive messages asynchronously instead of polling the queue.
+    private async Task RunWorkerAsync(IConnection connection, int workerId, CancellationToken stoppingToken)
+    {
+        // Create a dedicated channel to isolate each worker's messaging operations.
+        await using IChannel channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken);
+
+        // Limit unacknowledged messages to distribute work across consumers.
+        await channel.BasicQosAsync(prefetchSize: 0, prefetchCount: _options.PrefetchCount, global: false, cancellationToken: stoppingToken);
+
+        // Create an independent consumer for this worker.
         AsyncEventingBasicConsumer consumer = new AsyncEventingBasicConsumer(channel);
 
         consumer.ReceivedAsync += async (sender, eventArgs) =>
         {
+            _logger.LogInformation("Worker {WorkerId} received a message.", workerId);
+
             await HandleMessageAsync(channel, eventArgs);
         };
 
-        // Subscribe to the queue and require manual acknowledgement.
-        await channel.BasicConsumeAsync(queue: _options.QueueName, autoAck: false, consumer: consumer, cancellationToken: stoppingToken);
+        // Store the consumer tag to cancel the subscription during shutdown.
+        string consumerTag = await channel.BasicConsumeAsync(queue: _options.QueueName, autoAck: false, consumer: consumer, cancellationToken: stoppingToken);
 
-        _logger.LogInformation("Warehouse consumer is listening for messages.");
+        _logger.LogInformation("Warehouse worker {WorkerId} is listening for messages.", workerId);
 
-        // Keep the connection alive until the application shuts down.
-        await Task.Delay(Timeout.Infinite, stoppingToken);
+        try
+        {
+            // Keep the worker alive until shutdown is requested.
+            await Task.Delay(Timeout.Infinite, stoppingToken);
+        }
+        finally
+        {
+            // Use a separate timeout because the stopping token is already cancelled.
+            using CancellationTokenSource shutdownTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+
+            if (channel.IsOpen)
+            {
+                try
+                {
+                    // Stop the broker from delivering new messages to this consumer.
+                    await channel.BasicCancelAsync(consumerTag, cancellationToken: shutdownTimeout.Token);
+
+                    _logger.LogInformation("Warehouse worker {WorkerId} subscription cancelled.", workerId);
+                }
+                catch (Exception exception)
+                {
+                    // Channel disposal provides a fallback if consumer cancellation fails.
+                    _logger.LogWarning(exception, "Could not cancel warehouse worker {WorkerId} cleanly.", workerId);
+                }
+            }
+        }
     }
 
     private async Task HandleMessageAsync(IChannel channel, BasicDeliverEventArgs eventArgs)
@@ -169,6 +245,45 @@ public class OrderMessageConsumer : BackgroundService
 
         // Acknowledge the original order only after successful publication.
         await channel.BasicAckAsync(eventArgs.DeliveryTag, multiple: false);
+    }
+
+    private void ValidateWorkerConfiguration()
+    {
+        // Ensure that at least one consumer is available to process orders.
+        if (_options.WorkerCount < 1)
+        {
+            throw new InvalidOperationException("WorkerCount must be greater than zero.");
+        }
+
+        // Prevent unlimited prefetch and uncontrolled message buffering.
+        if (_options.PrefetchCount == 0)
+        {
+            throw new InvalidOperationException("PrefetchCount must be greater than zero.");
+        }
+    }
+
+    private async Task RunSupervisedWorkerAsync(IConnection connection, int workerId, CancellationTokenSource workerCancellation)
+    {
+        try
+        {
+            // Run the worker using the shared cancellation token.
+            await RunWorkerAsync(connection, workerId, workerCancellation.Token);
+        }
+        catch (OperationCanceledException) when (workerCancellation.IsCancellationRequested)
+        {
+            // Treat coordinated cancellation as an expected shutdown.
+            _logger.LogInformation("Warehouse worker {WorkerId} stopped.", workerId);
+        }
+        catch (Exception exception)
+        {
+            // Report unexpected worker failures before stopping the remaining workers.
+            _logger.LogError(exception, "Warehouse worker {WorkerId} failed.", workerId);
+
+            await workerCancellation.CancelAsync();
+
+            // Propagate the original failure to the background service.
+            throw;
+        }
     }
 
 
