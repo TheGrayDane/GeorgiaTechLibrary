@@ -1,7 +1,7 @@
 
 using OrderService.Model;
 
-namespace OrderServicd.Model;
+namespace OrderService.Model;
 
 public class Order
 {

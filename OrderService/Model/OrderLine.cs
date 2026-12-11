@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace OrderServicd.Model;
+namespace OrderService.Model;
 
 public class OrderLine
 {
