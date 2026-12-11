@@ -6,6 +6,7 @@
 --dotnet user-secrets set "ConnectionStrings:CustomerLogin" "User ID=login_admin;Password=LoginSolenSkinner;Host=localhost;Port=5432;Database=customer_login;"
 --dotnet user-secrets set "ConnectionStrings:CustomerInfo" "User ID=customer_admin;Password=DetailsSolenSkinner;Host=localhost;Port=5432;Database=customer_info;"
 --dotnet user-secrets set "ConnectionStrings:Books" "User ID=book_admin;Password=BookSolenSkinner;Host=localhost;Port=5432;Database=books;"
+--dotnet user-secrets set "ConnectionStrings:Orders" "User ID=order_admin;Password=OrderSolenSkinner;Host=localhost;Port=5432;Database=books;"
 --dotnet user-secrets set "JwtSettings:Secret" "GC]i6O]qoBCzt[DnA<wpI6].;$v%w{(hQ6j>cv/&pKr"
 
 
