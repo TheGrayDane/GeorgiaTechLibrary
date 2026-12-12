@@ -20,10 +20,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4a301117-9411-46c1-95f8-c8f19e0830b0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../OrderService/Data/OrderServiceContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/GeorgiaTechLibrary.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/Model/Customer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Model/Customer.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../OrderService/Model/Order.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Model/Order.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../OrderService/Model/OrderLine.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Model/OrderLine.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/Model/Shipment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Model/Shipment.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/OrderService.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/OrderService.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../OrderService/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../OrderService/Workers/QueueWorker.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,61 +85,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2116863282535695" />
-      <entry key="MS500" value="1.7530192107487788" />
-      <entry key="S2" value="2.761735240226469" />
-      <entry key="S5" value="4.514849823563569" />
-      <entry key="S10" value="7.961416541122994" />
-      <entry key="S30" value="21.137661181545067" />
-      <entry key="S60" value="30.60449908695641" />
-      <entry key="M2" value="39.745879398352145" />
-      <entry key="M5" value="54.848777327928325" />
-      <entry key="M10" value="72.91285745250919" />
-      <entry key="M15" value="88.01813203472139" />
-      <entry key="M30" value="134.57592770439996" />
-      <entry key="H1" value="240.3889948601468" />
-      <entry key="H2" value="439.9239273482018" />
-      <entry key="H4" value="716.9285369265609" />
-      <entry key="D1" value="1489.9636010386762" />
-      <entry key="W1" value="1850.2189437560517" />
+      <entry key="MS100" value="1.4992111698781085" />
+      <entry key="MS500" value="2.494949785900089" />
+      <entry key="S2" value="3.9742497898099924" />
+      <entry key="S5" value="4.66886951347043" />
+      <entry key="S10" value="7.13754846775112" />
+      <entry key="S30" value="30.006276433791395" />
+      <entry key="S60" value="55.07912548658288" />
+      <entry key="M2" value="78.37150662299182" />
+      <entry key="M5" value="107.68853620544218" />
+      <entry key="M10" value="135.81916801952164" />
+      <entry key="M15" value="163.63954675243912" />
+      <entry key="M30" value="254.61115509697552" />
+      <entry key="H1" value="415.42413462812954" />
+      <entry key="H2" value="668.3926771048476" />
+      <entry key="H4" value="1010.2006166449585" />
+      <entry key="D1" value="1937.400070973077" />
+      <entry key="W1" value="2360.7683291908193" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.4077180972156719E-148" />
-      <entry key="S2" value="1.1164723555133904E-37" />
-      <entry key="S5" value="2.1885599924715385E-15" />
-      <entry key="S10" value="7.900390910262861E-8" />
-      <entry key="S30" value="0.011938503847441951" />
-      <entry key="S60" value="0.2747897074051047" />
-      <entry key="M2" value="1.491569330636415" />
-      <entry key="M5" value="5.194649005099264" />
-      <entry key="M10" value="9.277145206316781" />
-      <entry key="M15" value="12.485553148656436" />
-      <entry key="M30" value="23.74495012211526" />
-      <entry key="H1" value="51.191560549264516" />
-      <entry key="H2" value="98.43847332155248" />
-      <entry key="H4" value="158.13177785799877" />
-      <entry key="D1" value="298.24950672941213" />
-      <entry key="W1" value="353.6688301056181" />
+      <entry key="MS500" value="5.845973509011141E-119" />
+      <entry key="S2" value="2.7651214472065566E-30" />
+      <entry key="S5" value="1.502054477744017E-12" />
+      <entry key="S10" value="1.2255833214204611E-6" />
+      <entry key="S30" value="0.010701572894288532" />
+      <entry key="S60" value="0.10344840692001256" />
+      <entry key="M2" value="0.3216339663154833" />
+      <entry key="M5" value="0.6362640935258049" />
+      <entry key="M10" value="0.9028120142189139" />
+      <entry key="M15" value="1.4586334002393846" />
+      <entry key="M30" value="5.792298826213071" />
+      <entry key="H1" value="23.141405966436384" />
+      <entry key="H2" value="65.58019043518438" />
+      <entry key="H4" value="130.60926356415666" />
+      <entry key="D1" value="296.73688177195834" />
+      <entry key="W1" value="363.3457677606093" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.168999428172026" />
-      <entry key="MS500" value="1.7391928481543084" />
-      <entry key="S2" value="2.703705551329321" />
-      <entry key="S5" value="4.444865937541607" />
-      <entry key="S10" value="7.90942655649068" />
-      <entry key="S30" value="21.12400812205415" />
-      <entry key="S60" value="30.849112395045506" />
-      <entry key="M2" value="41.183973051571016" />
-      <entry key="M5" value="59.9774513466612" />
-      <entry key="M10" value="82.13410390295473" />
-      <entry key="M15" value="100.45505039942744" />
-      <entry key="M30" value="158.27677865763627" />
-      <entry key="H1" value="291.5333614692236" />
-      <entry key="H2" value="538.3157144095551" />
-      <entry key="H4" value="875.0213235804183" />
-      <entry key="D1" value="1788.1995171780316" />
-      <entry key="W1" value="2203.8853806858956" />
+      <entry key="MS100" value="1.4481266006835474" />
+      <entry key="MS500" value="2.4773046172040027" />
+      <entry key="S2" value="3.9671130991776784" />
+      <entry key="S5" value="4.665483423952633" />
+      <entry key="S10" value="7.134729314130855" />
+      <entry key="S30" value="30.00682524730721" />
+      <entry key="S60" value="55.15396301619159" />
+      <entry key="M2" value="78.64708970061665" />
+      <entry key="M5" value="108.27666369143489" />
+      <entry key="M10" value="136.68556742783605" />
+      <entry key="M15" value="165.06819770531945" />
+      <entry key="M30" value="260.3778607306351" />
+      <entry key="H1" value="438.5357561802692" />
+      <entry key="H2" value="733.9372983214311" />
+      <entry key="H4" value="1140.7754400017307" />
+      <entry key="D1" value="2234.1230981127924" />
+      <entry key="W1" value="2724.1115936808287" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

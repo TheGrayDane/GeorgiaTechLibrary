@@ -154,7 +154,7 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : Back
                 case "":
                     break;
             }
-            worker.HandleInCommingOrders(order);
+            await worker.HandleInCommingOrders(order);
             
             await AckAsync(channel, channelLock, msg.DeliveryTag, ack: true);
         }
