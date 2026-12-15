@@ -3,7 +3,6 @@ using GeorgiaTechLibrary.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using GeorgiaTechLibrary.Extensions;
-using GeorgiaTechLibrary.Extensions;
 using GeorgiaTechLibrary.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
