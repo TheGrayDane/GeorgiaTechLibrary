@@ -1,14 +1,16 @@
+using System.Data.Entity;
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using OrderService.Data;
 using OrderService.DTO;
 using RabbitMQ.Client;
 
 namespace OrderService.Workers;
 
-public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : BackgroundService
+public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, OrderServiceContext _dbContext) : BackgroundService
 {
     private readonly ILogger<QueueWorker> _log;
     private readonly string _host = config["RabbitMQ:Host"];
@@ -16,7 +18,7 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : Back
     private readonly string _userName = config["RabbitMQ:UserName"];
     private readonly string _password = config["RabbitMQ:PassWord"];
     private readonly int _maxConcurrent = config.GetValue("RabbitMQ:MaxConcurrent", 5);//get value from config, default 5
-
+    
     /// <summary>
     /// Runs the queue handler in a loop, cancel with ctrl + c
     /// </summary>
@@ -148,7 +150,7 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config) : Back
             Console.WriteLine($"this was the message -> {body}");
 
             var order = JsonConvert.DeserializeObject<OrderDTO>(body);
-            var worker = new OrderWorker();
+            var worker = new OrderWorker(_dbContext);
             switch (order.Envelope.Header.MessageType)
             {
                 case "":
