@@ -567,8 +567,6 @@ Gateway.Service/Gateway.Service/obj/Debug/net10.0/Gateway.Service.AssemblyInfoIn
 */*.env
 
 */*.vs
-.idea/
-BookScript/CsvFolder/BooksDatasetClean.csv
-GeorgiaTechLibrary/.idea/.idea.GeorgiaTechLibrary/.idea/workspace.xml
 /dotnet-tools.json
 /GeorgiaTechLibrary/.idea/
+ookScript/CsvFolder/BooksDatasetClean.csv
