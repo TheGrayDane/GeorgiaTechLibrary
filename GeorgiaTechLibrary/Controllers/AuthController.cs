@@ -8,8 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace GeorgiaTechLibrary.Controllers;
 
-[ApiController]
-[Route("[controller]")]
+[ApiController, Route("api/[controller]")]
 public class AuthController(IConfiguration configuration, JwtSettings settings) : ControllerBase
 {
     [HttpPost("Login")]

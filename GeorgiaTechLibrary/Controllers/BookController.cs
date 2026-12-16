@@ -3,9 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GeorgiaTechLibrary.Controllers;
 
-[ApiController]
-[Route("api/[controller]")]
-[Authorize]
+[ApiController, Route("api/[controller]"), Authorize]
 public class BookController : ControllerBase
 {
     [HttpGet]
