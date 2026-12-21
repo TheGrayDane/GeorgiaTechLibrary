@@ -3,7 +3,7 @@ using Npgsql;
 
 namespace GeorgiaTechLibrary.Workers;
 
-public class CustomerWorker(IConfiguration config)
+public class UserWorker(IConfiguration config)
 {
     public async Task<Customer> CustomerLogin(LoginRequest request)
     {
@@ -13,8 +13,8 @@ public class CustomerWorker(IConfiguration config)
                             Id, 
                             Email 
                                 FROM 
-                            ""CustomerAccess"" 
-                                WHERE Email = '{request.Email}' AND Password = '{request.HashedPassword}';";
+                            customer_access
+                                WHERE email = '{request.Email}' AND password = '{request.HashedPassword}';";
         
         await using var dataSource = NpgsqlDataSource.Create(config.GetConnectionString("CustomerLogin"));
         await using var cmd = dataSource.CreateCommand(sql);

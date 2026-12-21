@@ -15,7 +15,7 @@ public class AuthController(IConfiguration configuration, JwtSettings settings) 
     public async Task<IActionResult> Login([FromBody] LoginRequest loginRequest)
     {
         var foundUser = new Customer();
-        var worker = new CustomerWorker(configuration);
+        var worker = new UserWorker(configuration);
         foundUser = await worker.CustomerLogin(loginRequest);
         
         var expires = DateTime.UtcNow.AddMinutes(settings.ExpiresMinutes);
