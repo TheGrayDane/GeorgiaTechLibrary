@@ -12,6 +12,8 @@ public class OrderWorker
     public async Task<string> HandleShoppingCart(OrderDTO order)
     {
         var message = JsonConvert.SerializeObject(order);
+        
+        
         var factory = new ConnectionFactory
             { HostName = "localhost", Port = 5672, UserName = "AdminGeorgia", Password = "SolenSkinner" };
         await using var connection = await factory.CreateConnectionAsync();

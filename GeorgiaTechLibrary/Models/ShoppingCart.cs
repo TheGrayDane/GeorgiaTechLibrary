@@ -64,7 +64,7 @@ public class CustomerAddress : AddressModel
 public class ShipmentAddress : AddressModel
 {
     [JsonProperty("provider")]
-    public string Provider {get; set;}
+    public Guid Provider {get; set;}
 
     [JsonProperty("providername")]
     public string ProviderName {get; set;}

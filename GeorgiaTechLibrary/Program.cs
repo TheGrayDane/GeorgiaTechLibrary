@@ -53,6 +53,7 @@ builder.Services
 builder.Services.AddSingleton(jwt);
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
+builder.Services.Configure<RabbitMQOptions>(builder.Configuration.GetSection("RabbitMQ"));
 
 var app = builder.Build();
 

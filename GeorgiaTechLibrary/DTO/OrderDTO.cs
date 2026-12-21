@@ -106,7 +106,7 @@ public class CustomerAddress : Models.AddressModel
 public class ShipmentAddress : Models.AddressModel
 {
     [JsonProperty("provider")]
-    public string Provider {get; set;}
+    public Guid Provider {get; set;}
 
     [JsonProperty("providername")]
     public string ProviderName {get; set;}
