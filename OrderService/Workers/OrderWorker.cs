@@ -11,9 +11,11 @@ public class OrderWorker
 {
 
     private OrderServiceContext _dbContext;
+    private List<ShipmentProvicer> _shipmentProvicers;
     public OrderWorker(OrderServiceContext context)
     {
         _dbContext = context;
+        _shipmentProvicers = _dbContext.ShipmentProvicers.ToList();
     }
     
     public async Task HandleInCommingOrders(OrderDTO orderDto)
@@ -46,10 +48,30 @@ public class OrderWorker
             Phone = c.Phone
         };
         var s = o.Shipment;
+        var sipmentProvider = _shipmentProvicers.FirstOrDefault(x => x.ProviderId == s.Provider);
         result.Shipment = new Shipment
         {
-            Name = s.Providername
+            ShipmentProvicer = sipmentProvider,
+            Name =  s.Name,
+            Address = s.Address,
+            City = s.City,
+            Postalcode = s.Postalcode,
+            Phone = s.Phone,
+            Email =  s.Email
         };
+        result.OrderLines = new List<OrderLine>();
+        foreach (var line in o.Ordrelines)
+        {
+            result.OrderLines.Add(new OrderLine
+            {
+                Linenumber = line.Linenumber,
+                Productid = line.Productid,
+                Quantity = line.Quantity,
+                Reserved = line.Reserved,
+                Price =  line.Price,
+                Discount =  line.Discount
+            });
+        }
         return result;
     }
 }

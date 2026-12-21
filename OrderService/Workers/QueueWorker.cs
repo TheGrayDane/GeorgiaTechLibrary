@@ -145,7 +145,7 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, IServi
         Func<int> enter,
         Func<int> leave)
     {
-        
+        //creating one contxt for each run, prevent data leak
         using var scope = _scopeFactory.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<OrderServiceContext>();
         

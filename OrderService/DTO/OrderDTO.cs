@@ -87,7 +87,7 @@ public class Orderline
     public int Linenumber { get; set; }
 
     [JsonProperty("productid")]
-    public string Productid { get; set; }
+    public Guid Productid { get; set; }
 
     [JsonProperty("quantity")]
     public int Quantity { get; set; }

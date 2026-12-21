@@ -8,8 +8,7 @@ namespace OrderService.Model;
 public class Shipment
 {
     [Key] [Column("shipment_id")] [DefaultValue("uuidv7()")] public Guid ShipmentId { get; set; }
-    [Column("provider_name")] [MaxLength(100)] public string ProviderName { get; set; }
-    [Column("provider_id")] [MaxLength(100)] public Guid ProviderId { get; set; }
+    [Column("shipment_provider")] [MaxLength(100)] public ShipmentProvicer ShipmentProvicer { get; set; }
     [Column("name")] [MaxLength(100)] public string Name { get; set; }
     [Column("address")] [MaxLength(100)] public string Address { get; set; }
     [Column("postal_code")] [MaxLength(10)] public string Postalcode { get; set; }

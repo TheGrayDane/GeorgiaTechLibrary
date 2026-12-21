@@ -15,6 +15,7 @@ public class OrderServiceContext : DbContext
     public DbSet<OrderLine> OrderLines { get; set; }
     public DbSet<Customer> Customers { get; set; }
     public DbSet<Shipment> Shipments { get; set; }
+    public DbSet<ShipmentProvicer> ShipmentProvicers { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
