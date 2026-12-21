@@ -1,14 +1,15 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.SqlServer.Server;
 
 namespace OrderService.Model;
 
 [Table("shipment")]
 public class Shipment
 {
-    [Key] [Column("shipment_id")] [DefaultValue("uuidv7()")] public Guid ShipmentId { get; set; }
-    [Column("shipment_provider")] [MaxLength(100)] public ShipmentProvicer ShipmentProvicer { get; set; }
+    [Key] [Column("shipment_id")] public Guid ShipmentId { get; set; }
+    [Column("shipment_provider")] public ShipmentProvicer ShipmentProvicer { get; set; }
     [Column("name")] [MaxLength(100)] public string Name { get; set; }
     [Column("address")] [MaxLength(100)] public string Address { get; set; }
     [Column("postal_code")] [MaxLength(10)] public string Postalcode { get; set; }
@@ -20,9 +21,7 @@ public class Shipment
 [Table("shipment_provider")]
 public class ShipmentProvicer
 {
-    [Key]
-    [Column("provider_id")]
-    [MaxLength(100)]
+    [Key, Column("provider_id"), MaxLength(100)]
     public Guid ProviderId { get; set; }
 
     [Column("provider_name")]

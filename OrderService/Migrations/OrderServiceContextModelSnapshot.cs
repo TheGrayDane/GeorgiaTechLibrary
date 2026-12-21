@@ -16,7 +16,7 @@ partial class OrderServiceContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221095711_ChangeShipmentProvider";
+    public override string LastMigrationId => "20261221111716_AutosetUUidV7";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -32,7 +32,8 @@ partial class OrderServiceContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("CustomerId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
-                    .HasColumnName("customer_id");
+                    .HasColumnName("customer_id")
+                    .HasDefaultValueSql("uuidv7()");
 
                 b.Property<string>("Address")
                     .IsRequired()
@@ -84,7 +85,8 @@ partial class OrderServiceContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("Orderid")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
-                    .HasColumnName("order_id");
+                    .HasColumnName("order_id")
+                    .HasDefaultValueSql("uuidv7()");
 
                 b.Property<Guid>("CustomerId")
                     .HasColumnType("uuid");
@@ -130,7 +132,8 @@ partial class OrderServiceContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("LineId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
-                    .HasColumnName("line_id");
+                    .HasColumnName("line_id")
+                    .HasDefaultValueSql("uuidv7()");
 
                 b.Property<decimal>("Discount")
                     .HasColumnType("numeric")
@@ -171,7 +174,8 @@ partial class OrderServiceContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("ShipmentId")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid")
-                    .HasColumnName("shipment_id");
+                    .HasColumnName("shipment_id")
+                    .HasDefaultValueSql("uuidv7()");
 
                 b.Property<string>("Address")
                     .IsRequired()
@@ -225,7 +229,8 @@ partial class OrderServiceContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasMaxLength(100)
                     .HasColumnType("uuid")
-                    .HasColumnName("provider_id");
+                    .HasColumnName("provider_id")
+                    .HasDefaultValueSql("uuidv7()");
 
                 b.Property<string>("ProviderName")
                     .IsRequired()
