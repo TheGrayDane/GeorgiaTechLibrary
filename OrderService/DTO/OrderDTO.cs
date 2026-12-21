@@ -76,7 +76,7 @@ public class Body
 public class Customer : AddressModel
 {
     [JsonProperty("customerid")]
-    public string Customerid { get; set; }
+    public Guid UserId { get; set; }
 
 }
 
@@ -105,7 +105,7 @@ public class Orderline
 public class Shipment : AddressModel
 {
     [JsonProperty("provider")]
-    public string Provider { get; set; }
+    public Guid Provider { get; set; }
 
     [JsonProperty("providername")]
     public string Providername { get; set; }

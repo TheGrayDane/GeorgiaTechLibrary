@@ -1,6 +1,7 @@
 using System.Data.Entity;
 using System.Text;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
@@ -10,7 +11,7 @@ using RabbitMQ.Client;
 
 namespace OrderService.Workers;
 
-public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, OrderServiceContext _dbContext) : BackgroundService
+public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, IServiceScopeFactory scopeFactory) : BackgroundService
 {
     private readonly ILogger<QueueWorker> _log;
     private readonly string _host = config["RabbitMQ:Host"];
@@ -18,7 +19,8 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, OrderS
     private readonly string _userName = config["RabbitMQ:UserName"];
     private readonly string _password = config["RabbitMQ:PassWord"];
     private readonly int _maxConcurrent = config.GetValue("RabbitMQ:MaxConcurrent", 5);//get value from config, default 5
-    
+    private readonly IServiceScopeFactory _scopeFactory = scopeFactory;
+    private DbContext _dbContext;
     /// <summary>
     /// Runs the queue handler in a loop, cancel with ctrl + c
     /// </summary>
@@ -143,6 +145,10 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, OrderS
         Func<int> enter,
         Func<int> leave)
     {
+        
+        using var scope = _scopeFactory.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<OrderServiceContext>();
+        
         var body = Encoding.UTF8.GetString(msg.Body.Span);
         try
         {
@@ -150,7 +156,7 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, OrderS
             Console.WriteLine($"this was the message -> {body}");
 
             var order = JsonConvert.DeserializeObject<OrderDTO>(body);
-            var worker = new OrderWorker(_dbContext);
+            var worker = new OrderWorker(dbContext);
             switch (order.Envelope.Header.MessageType)
             {
                 case "":
