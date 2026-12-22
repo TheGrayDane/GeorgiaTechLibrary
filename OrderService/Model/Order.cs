@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using OrderService.Model;
 
@@ -7,7 +8,7 @@ namespace OrderService.Model;
 [Table("order")]
 public class Order
 {
-    [Column("order_id")] [DefaultValue("uuidv7()")]  public Guid Orderid { get; set; }
+    [Key, Column("order_id")]  public Guid Orderid { get; set; }
     [Column("status")] public int Status { get; set; }
     [Column("order_line_count")] public int Orderlinecount { get; set; }
     [Column("quantity_total")] public int Quantitytotal { get; set; }

@@ -7,20 +7,26 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using OrderService.Data;
 using OrderService.DTO;
+using OrderService.Services;
 using RabbitMQ.Client;
 
 namespace OrderService.Workers;
 
-public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, IServiceScopeFactory scopeFactory) : BackgroundService
+public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, IServiceScopeFactory scopeFactory, OrderServiceContext _dbContext)
+    : BackgroundService
 {
     private readonly ILogger<QueueWorker> _log;
     private readonly string _host = config["RabbitMQ:Host"];
     private readonly string _queue = config["RabbitMQ:ReceivingQueue"];
     private readonly string _userName = config["RabbitMQ:UserName"];
     private readonly string _password = config["RabbitMQ:PassWord"];
-    private readonly int _maxConcurrent = config.GetValue("RabbitMQ:MaxConcurrent", 5);//get value from config, default 5
-    private readonly IServiceScopeFactory _scopeFactory = scopeFactory;
-    private DbContext _dbContext;
+
+    private readonly int
+        _maxConcurrent = config.GetValue("RabbitMQ:MaxConcurrent", 5); //get value from config, default 5
+    //
+    // private readonly IServiceScopeFactory _scopeFactory = scopeFactory;
+    // private DbContext _dbContext;
+
     /// <summary>
     /// Runs the queue handler in a loop, cancel with ctrl + c
     /// </summary>
@@ -69,14 +75,14 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, IServi
         await using var connection = await factory.CreateConnectionAsync(ct);
         await using var channel = await connection.CreateChannelAsync(cancellationToken: ct);
 
-        
+
         await channel.QueueDeclareAsync(
-            queue: _queue, 
-            durable: true, 
-            exclusive: false, 
+            queue: _queue,
+            durable: true,
+            exclusive: false,
             autoDelete: false,
             cancellationToken: ct,
-            arguments: new Dictionary<string, object?> { { "x-queue-type", "quorum" }});
+            arguments: new Dictionary<string, object?> { { "x-queue-type", "quorum" } });
 
         var slots = new SemaphoreSlim(_maxConcurrent, _maxConcurrent); // free worker slots
         var channelLock = new SemaphoreSlim(1, 1); // channel calls one at a time
@@ -145,25 +151,23 @@ public class QueueWorker(ILogger<QueueWorker> log, IConfiguration config, IServi
         Func<int> enter,
         Func<int> leave)
     {
-        //creating one contxt for each run, prevent data leak
-        using var scope = _scopeFactory.CreateScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<OrderServiceContext>();
         
+
         var body = Encoding.UTF8.GetString(msg.Body.Span);
         try
         {
-            // Here we handle the messages
-            Console.WriteLine($"this was the message -> {body}");
+            await using AsyncServiceScope scope = scopeFactory.CreateAsyncScope();
 
+            OrderHandleService handleService = scope.ServiceProvider.GetRequiredService<OrderHandleService>();
             var order = JsonConvert.DeserializeObject<OrderDTO>(body);
-            var worker = new OrderWorker(dbContext);
+            
             switch (order.Envelope.Header.MessageType)
             {
-                case "":
+                case "NewOrder":
+                    await handleService.HandleInComingOrders(order);
                     break;
             }
-            await worker.HandleInCommingOrders(order);
-            
+
             await AckAsync(channel, channelLock, msg.DeliveryTag, ack: true);
         }
         catch (Exception ex)

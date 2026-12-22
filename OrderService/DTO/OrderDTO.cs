@@ -58,10 +58,10 @@ public class Body
     public int Reservedtotal { get; set; }
 
     [JsonProperty("totalamount")]
-    public int Totalamount { get; set; }
+    public decimal Totalamount { get; set; }
 
     [JsonProperty("totaldiscount")]
-    public int Totaldiscount { get; set; }
+    public decimal Totaldiscount { get; set; }
 
     [JsonProperty("customer")]
     public Customer Customer { get; set; }
@@ -96,10 +96,10 @@ public class Orderline
     public int Reserved { get; set; }
 
     [JsonProperty("price")]
-    public int Price { get; set; }
+    public decimal Price { get; set; }
 
     [JsonProperty("discount")]
-    public int Discount { get; set; }
+    public decimal Discount { get; set; }
 }
 
 public class Shipment : AddressModel

@@ -13,6 +13,6 @@ public class Customer
     [Column("address")] [MaxLength(100)] public string Address { get; set; }
     [Column("postal_code")] [MaxLength(10)] public string Postalcode { get; set; }
     [Column("city")] [MaxLength(50)] public string City { get; set; }
-    [Column("email")] [MaxLength(20)] public string Email { get; set; }
+    [Column("email")] [MaxLength(100)] public string Email { get; set; }
     [Column("phone")] [MaxLength(20)] public string Phone { get; set; }
 }
