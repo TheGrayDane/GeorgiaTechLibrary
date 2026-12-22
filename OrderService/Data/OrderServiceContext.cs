@@ -19,6 +19,8 @@ public class OrderServiceContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
+        base.OnModelCreating(builder);
+        
         builder.Entity<Order>()
             .Property(e => e.Orderid)
             .HasDefaultValueSql("uuidv7()");
