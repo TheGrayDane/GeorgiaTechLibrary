@@ -1,38 +1,36 @@
-using System.Data.Entity;
 using OrderService.Data;
 using OrderService.DTO;
 using OrderService.Model;
 using Customer = OrderService.Model.Customer;
 using Shipment = OrderService.Model.Shipment;
 
-namespace OrderService.Workers;
+namespace OrderService.Services;
 
-public class OrderWorker
+public class OrderHandleService
 {
-
     private OrderServiceContext _dbContext;
     private List<ShipmentProvicer> _shipmentProvicers;
-    public OrderWorker(OrderServiceContext context)
+    public OrderHandleService(OrderServiceContext context)
     {
         _dbContext = context;
         _shipmentProvicers = _dbContext.ShipmentProvicers.ToList();
     }
     
-    public async Task HandleInCommingOrders(OrderDTO orderDto)
+    public async Task HandleInComingOrders(OrderDTO orderDto)
     {
+        
         //convert to order
         var order = ConvertOrderDtoToOrder(orderDto);
         await _dbContext.Orders.AddAsync(order);
         await _dbContext.SaveChangesAsync();
     }
-
-
     private Order ConvertOrderDtoToOrder(OrderDTO order)
     {
         var o = order.Envelope.Body;
         var result = new Order();
         result.Orderlinecount = o.Orderlinecount;
-        result.Orderlinecount = o.Orderlinecount;
+        result.Totalamount = o.Totalamount;
+        result.Totaldiscount = o.Totaldiscount;
         result.Quantitytotal = o.Quantitytotal;
         result.Reservedtotal = o.Reservedtotal;
         result.Status = o.Status;
@@ -49,6 +47,9 @@ public class OrderWorker
         };
         var s = o.Shipment;
         var sipmentProvider = _shipmentProvicers.FirstOrDefault(x => x.ProviderId == s.Provider);
+        if (sipmentProvider == null)
+            _shipmentProvicers.FirstOrDefault(x => x.ProviderName == "GLS Danmark");
+        
         result.Shipment = new Shipment
         {
             ShipmentProvicer = sipmentProvider,
